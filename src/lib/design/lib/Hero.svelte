@@ -9,18 +9,9 @@
 
 <header class="hero">
   <div class="kicker">{kicker}</div>
-  <h1 class="h1">
-    <slot name="headline">
-      I build software people can<br />
-      <span class="peach">reason about.</span>
-    </slot>
-  </h1>
-  <p class="lede">
-    <slot name="lede">
-      Developer tools and AI-native systems. I design the infrastructure that lets
-      agents — human and automated — operate without friction. A decade of product engineering.
-    </slot>
-  </p>
+  <h1 class="h1">I build software people can <span class="peach">reason about.</span></h1>
+  <p class="lede">Developer tools and AI-native systems. I design the infrastructure that lets
+    agents — human and automated — operate without friction. A decade of product engineering.</p>
   <div class="cta-row">
     <Button variant="primary" href={primaryHref}>{primaryLabel}</Button>
     <Button variant="ghost" href={secondaryHref}>{secondaryLabel}</Button>

@@ -4,9 +4,11 @@
   export let links = [
     { href: '/blog', label: 'writing' },
     { href: '/work', label: 'work' },
+    { href: '/developers', label: 'developers' },
+    { href: '/about', label: 'about' },
   ];
   export let active = 'writing';
-  export let ctaHref = 'mailto:hello@zero8.dev';
+  export let ctaHref = '/contact';
   export let ctaLabel = 'contact';
 </script>
 

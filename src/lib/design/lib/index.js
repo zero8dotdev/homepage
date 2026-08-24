@@ -7,6 +7,7 @@ export { default as TopNav }          from './TopNav.svelte';
 export { default as Hero }            from './Hero.svelte';
 export { default as Footer }          from './Footer.svelte';
 export { default as HomePage }        from './HomePage.svelte';
+export { default as DocPage }         from './DocPage.svelte';
 export { default as AboutBlock }      from './AboutBlock.svelte';
 export { default as ProjectList }     from './ProjectList.svelte';
 export { default as ProjectListItem } from './ProjectListItem.svelte';

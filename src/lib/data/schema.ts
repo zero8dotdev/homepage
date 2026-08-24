@@ -63,6 +63,45 @@ export const organizationEntity = {
 		postalCode: '248001',
 		addressCountry: 'IN'
 	},
+	// contactPoint is what AI answer engines read to resolve "how do I contact
+	// them" — address alone does not answer it.
+	contactPoint: [
+		{
+			'@type': 'ContactPoint',
+			contactType: 'sales',
+			name: 'New engagements',
+			email: siteConfig.email,
+			url: `${SITE_URL}/contact`,
+			availableLanguage: ['en', 'hi'],
+			areaServed: 'Worldwide',
+			hoursAvailable: {
+				'@type': 'OpeningHoursSpecification',
+				dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+				opens: '10:00',
+				closes: '19:00'
+			}
+		},
+		{
+			'@type': 'ContactPoint',
+			contactType: 'technical support',
+			name: 'API and developer questions',
+			email: siteConfig.email,
+			url: `${SITE_URL}/developers`,
+			availableLanguage: ['en'],
+			areaServed: 'Worldwide'
+		},
+		{
+			'@type': 'ContactPoint',
+			contactType: 'customer service',
+			name: 'Privacy and data requests',
+			email: siteConfig.email,
+			url: `${SITE_URL}/privacy`,
+			availableLanguage: ['en'],
+			areaServed: 'Worldwide'
+		}
+	],
+	numberOfEmployees: { '@type': 'QuantitativeValue', value: 1 },
+	knowsLanguage: ['en', 'hi'],
 	sameAs: [profiles.githubOrg, profiles.x]
 };
 
@@ -187,4 +226,88 @@ export const blogGraph = {
 	publisher: { '@id': ORG_ID },
 	isPartOf: { '@id': WEBSITE_ID },
 	inLanguage: 'en'
+};
+
+/** Graph for /about — an AboutPage whose mainEntity is the person, plus the org. */
+export const aboutPageGraph = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		personEntity,
+		organizationEntity,
+		{
+			'@type': 'AboutPage',
+			'@id': `${SITE_URL}/about#webpage`,
+			url: `${SITE_URL}/about`,
+			name: 'About Ashutosh Tripathi — zero8.dev',
+			description:
+				'Ashutosh Tripathi (zero8) is a software engineer building developer tools, AI memory infrastructure, and agent systems. A decade of product engineering, remote from Dehradun, India.',
+			isPartOf: { '@id': WEBSITE_ID },
+			about: { '@id': PERSON_ID },
+			mainEntity: { '@id': PERSON_ID },
+			inLanguage: 'en'
+		}
+	]
+};
+
+/** Graph for /contact — a ContactPage plus the org's contact points. */
+export const contactPageGraph = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		organizationEntity,
+		personEntity,
+		{
+			'@type': 'ContactPage',
+			'@id': `${SITE_URL}/contact#webpage`,
+			url: `${SITE_URL}/contact`,
+			name: 'Contact — zero8.dev',
+			description:
+				'Email hello@zero8.dev to work with Ashutosh Tripathi on developer tools, agent systems, AI memory infrastructure, or API design.',
+			isPartOf: { '@id': WEBSITE_ID },
+			about: { '@id': ORG_ID },
+			mainEntity: { '@id': ORG_ID },
+			inLanguage: 'en'
+		}
+	]
+};
+
+/** Graph for /developers — describes the public API as a WebAPI entity. */
+export const developersPageGraph = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		organizationEntity,
+		{
+			'@type': 'WebAPI',
+			'@id': `${SITE_URL}/developers#api`,
+			name: 'zero8.dev API',
+			description:
+				'Public, read-only JSON API for the writing, projects, services, and profile published on zero8.dev. No authentication required.',
+			url: `${SITE_URL}/developers`,
+			documentation: `${SITE_URL}/developers`,
+			termsOfService: `${SITE_URL}/legal`,
+			provider: { '@id': ORG_ID },
+			isAccessibleForFree: true,
+			potentialAction: {
+				'@type': 'ConsumeAction',
+				target: {
+					'@type': 'EntryPoint',
+					urlTemplate: `${SITE_URL}/api/v1/search?q={query}`,
+					contentType: 'application/json',
+					httpMethod: 'GET'
+				}
+			},
+			documentation_url: `${SITE_URL}/openapi.json`
+		},
+		{
+			'@type': 'TechArticle',
+			'@id': `${SITE_URL}/developers#webpage`,
+			url: `${SITE_URL}/developers`,
+			headline: 'zero8.dev developer portal — public API, OpenAPI, and agent access',
+			description:
+				'The zero8.dev public API: read-only JSON endpoints for posts, projects, services, and profile. No key, no signup. OpenAPI 3.1 spec and Markdown content negotiation.',
+			isPartOf: { '@id': WEBSITE_ID },
+			author: { '@id': PERSON_ID },
+			publisher: { '@id': ORG_ID },
+			inLanguage: 'en'
+		}
+	]
 };

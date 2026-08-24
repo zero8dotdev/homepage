@@ -6,7 +6,11 @@
   export let links = [
     { href: 'https://github.com/ashu17706', label: 'github' },
     { href: 'https://x.com/zero8dotdev', label: 'twitter' },
+    { href: '/developers', label: 'api docs' },
+    { href: '/openapi.json', label: 'openapi' },
+    { href: '/llms.txt', label: 'llms.txt' },
     { href: '/feed.xml', label: 'rss' },
+    { href: '/privacy', label: 'privacy' },
     { href: 'mailto:hello@zero8.dev', label: 'email' },
   ];
 </script>

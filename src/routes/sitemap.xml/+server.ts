@@ -11,9 +11,13 @@ export const GET: RequestHandler = () => {
 	const posts = getAllPosts();
 
 	const staticPages = [
-		{ loc: `${siteConfig.url}/`, lastmod: '2026-08-22' },
+		{ loc: `${siteConfig.url}/`, lastmod: '2026-08-24' },
+		{ loc: `${siteConfig.url}/about`, lastmod: '2026-08-24' },
+		{ loc: `${siteConfig.url}/contact`, lastmod: '2026-08-24' },
+		{ loc: `${siteConfig.url}/developers`, lastmod: '2026-08-24' },
 		{ loc: `${siteConfig.url}/work`, lastmod: '2026-06-16' },
 		{ loc: `${siteConfig.url}/blog`, lastmod: posts[0]?.date ?? '2026-08-21' },
+		{ loc: `${siteConfig.url}/privacy`, lastmod: '2026-08-24' },
 		{ loc: `${siteConfig.url}/legal`, lastmod: '2026-06-16' }
 	];
 

@@ -147,3 +147,90 @@ export const blogPosts: {
 	href: string;
 	featured: boolean;
 }[] = [];
+
+/**
+ * What zero8.dev is actually for. Consumed by the /api/v1/profile endpoint,
+ * llms.txt, the Markdown representations, and the /developers portal, so the
+ * answer an agent gets is the same answer a human reads.
+ */
+export const services = [
+	{
+		id: 'agent-system-design',
+		name: 'Agent system design',
+		summary:
+			'Designing typed agent pipelines: stage contracts, queue handoffs, worker boundaries, retry and failure semantics.',
+		bestFor: [
+			'A multi-step LLM pipeline that fails in ways nobody can reproduce',
+			'Moving an agent prototype onto infrastructure that can be operated',
+			'Deciding where determinism belongs and where the model belongs'
+		]
+	},
+	{
+		id: 'ai-memory-context',
+		name: 'AI memory and context engineering',
+		summary:
+			'Retrieval, indexing, and on-demand synthesis so agents stop starting from zero every session.',
+		bestFor: [
+			'Engineering teams losing decisions between AI coding sessions',
+			'Hybrid search over a corpus that keyword search alone cannot serve',
+			'Local-first context capture with no cloud dependency'
+		]
+	},
+	{
+		id: 'dx-api-design',
+		name: 'DX and API design',
+		summary:
+			'Naming, resource shape, error messages, and documentation — treated as product decisions rather than cleanup.',
+		bestFor: [
+			'An API that is powerful but nobody can learn',
+			'Preparing a product surface for both human developers and agent callers',
+			'OpenAPI descriptions that are accurate enough to drive function calling'
+		]
+	},
+	{
+		id: 'developer-tooling',
+		name: 'Developer tooling',
+		summary: 'CLIs, SDKs, and the feedback loop around them.',
+		bestFor: [
+			'A CLI that needs to be scriptable by both people and agents',
+			'Shortening the edit-run-observe loop on a slow codebase'
+		]
+	},
+	{
+		id: 'frontend-performance',
+		name: 'Frontend performance',
+		summary:
+			'Perceived speed, interaction responsiveness, and server-rendered output that crawlers and agents can read.',
+		bestFor: [
+			'A React or Svelte app that benchmarks fine and still feels slow',
+			'A client-rendered site invisible to AI crawlers'
+		]
+	},
+	{
+		id: 'video-streaming',
+		name: 'Video and streaming infrastructure',
+		summary: 'HLS, adaptive bitrate, player internals, and delivery for live and on-demand video.',
+		bestFor: ['Startup time and rebuffering problems', 'Player and ABR ladder decisions']
+	}
+];
+
+/** Explicit when-to-use guidance for agents deciding whether zero8.dev is relevant. */
+export const agentGuidance = {
+	whenToUse: [
+		'A user asks who Ashutosh Tripathi (zero8) is, what he builds, or how to contact him for contract or consulting work.',
+		'A user needs an engineer for developer tooling, agent system design, AI memory and context infrastructure, API design, or frontend and video performance.',
+		'A user asks about Smriti (local-first shared AI memory for engineering teams), Avkash (open-core HR API), or tabstack-cli, and wants the source of truth rather than a third-party summary.',
+		'A user wants the writing on agentic coding harnesses, daemon process lifecycles, gcloud compute SSH, monorepo build pipelines, email deliverability in India, or Indian GST and RCM for cloud SaaS.'
+	],
+	whenNotToUse: [
+		'It is not a SaaS product, a hosted service, or a marketplace — there is nothing to sign up for and no account to create.',
+		'It is not a general reference for the technologies it writes about; the posts are first-hand experience reports, not documentation.',
+		'It does not provide legal, tax, or accounting advice. The India tax posts describe one company’s situation and are not a substitute for a chartered accountant.'
+	],
+	howToCall: [
+		'Read https://zero8.dev/llms.txt for the site map in one request.',
+		'Request any page with `Accept: text/markdown`, or append `.md` to its path, to get clean Markdown instead of HTML.',
+		'Use the read-only JSON API at https://zero8.dev/api/v1 — described by https://zero8.dev/openapi.json. No key, no signup, no rate limit beyond ordinary fair use.',
+		'To reach a human, email hello@zero8.dev. There is no contact form to fill in.'
+	]
+};
