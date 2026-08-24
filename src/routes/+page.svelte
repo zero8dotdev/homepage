@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { HomePage, AboutBlock, ProjectList, WritingList } from '$lib/design/lib';
-	import { projects, about, siteConfig } from '$lib/data/site';
+	import { projects, about, siteConfig, services } from '$lib/data/site';
 	import { homeGraph } from '$lib/data/schema';
 	import JsonLd from '$lib/components/JsonLd.svelte';
 	import type { PageData } from './$types';
@@ -51,6 +51,27 @@
 		{/each}
 	</AboutBlock>
 	<ProjectList projects={projectItems} />
+
+	<section class="services" id="services">
+		<p class="services-kicker">what i work on</p>
+		<h2 class="services-heading">Where I'm useful</h2>
+		<p class="services-sub">
+			Six areas, and the problems each one actually solves. If yours is on this list,
+			<a href="/contact">an email</a> gets a real answer rather than a discovery call.
+		</p>
+		<dl class="services-list">
+			{#each services as service}
+				<div class="service">
+					<dt>{service.name}</dt>
+					<dd>
+						<p class="service-summary">{service.summary}</p>
+						<p class="service-best">Best for: {service.bestFor.join(' · ')}.</p>
+					</dd>
+				</div>
+			{/each}
+		</dl>
+	</section>
+
 	<WritingList posts={postItems} viewAllHref="/blog" />
 
 	<section class="contact" id="contact">
@@ -66,6 +87,72 @@
 </HomePage>
 
 <style>
+	.services {
+		margin: 72px 0 0;
+		padding-top: 56px;
+		border-top: 1px solid var(--hairline);
+	}
+	.services-kicker {
+		font-family: var(--font-mono);
+		font-size: 12px;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--fg-faint);
+		margin: 0 0 16px;
+	}
+	.services-heading {
+		font-family: var(--font-sans);
+		font-size: clamp(26px, 3.4vw, 38px);
+		font-weight: 700;
+		letter-spacing: -0.03em;
+		line-height: 1.15;
+		color: var(--fg);
+		margin: 0 0 14px;
+	}
+	.services-sub {
+		font-size: 16px;
+		color: var(--fg-muted);
+		line-height: 1.7;
+		max-width: 62ch;
+		margin: 0 0 32px;
+	}
+	.services-sub a {
+		color: var(--fg);
+		text-decoration: underline;
+		text-decoration-color: var(--hairline);
+		text-underline-offset: 3px;
+	}
+	.services-sub a:hover { color: var(--peach-500); text-decoration-color: var(--peach-500); }
+	.services-list { margin: 0; border-top: 1px solid var(--hairline); }
+	.service {
+		display: grid;
+		grid-template-columns: 220px 1fr;
+		gap: 24px;
+		padding: 22px 0;
+		border-bottom: 1px solid var(--hairline);
+	}
+	.service dt {
+		font-family: var(--font-sans);
+		font-size: 15px;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		color: var(--fg);
+	}
+	.service dd { margin: 0; }
+	.service-summary {
+		font-size: 15px;
+		color: var(--fg-muted);
+		line-height: 1.7;
+		margin: 0 0 6px;
+	}
+	.service-best {
+		font-family: var(--font-mono);
+		font-size: 12.5px;
+		color: var(--fg-faint);
+		line-height: 1.7;
+		margin: 0;
+	}
+
 	.contact {
 		margin-bottom: 72px;
 		padding-top: 56px;
@@ -113,4 +200,8 @@
 		text-decoration-color: var(--peach-500);
 	}
 	.sep { color: var(--fg-faint); user-select: none; }
+
+	@media (max-width: 620px) {
+		.service { grid-template-columns: 1fr; gap: 8px; }
+	}
 </style>

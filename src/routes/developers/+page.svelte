@@ -131,11 +131,43 @@ curl -s {siteConfig.url}/blog.md</code></pre>
 		<li><a href="/feed.xml">/feed.xml</a> — RSS for new writing</li>
 	</ul>
 
-	<h2>Versioning</h2>
+	<h2 id="versioning-and-deprecation">Versioning and deprecation policy</h2>
 	<p>
 		The path carries the major version. Additive changes — new fields, new endpoints — ship inside
 		<code>v1</code>. Anything that removes or renames a field ships as <code>v2</code> at a new path,
-		and <code>v1</code> keeps serving. Report a problem to
+		and <code>v1</code> keeps serving.
+	</p>
+	<p>
+		Every response advertises its version in <code>X-Api-Version</code> and links this policy as
+		<code>Link: &lt;…#versioning-and-deprecation&gt;; rel="deprecation"</code>. While a version is
+		current, <code>X-Api-Deprecated: false</code> is returned.
+	</p>
+	<h3>When a version is deprecated</h3>
+	<ul>
+		<li>
+			<code>X-Api-Deprecated</code> flips to <code>true</code> and a
+			<code>Deprecation</code> header (RFC 9745) carries the date the deprecation took effect.
+		</li>
+		<li>
+			A <code>Sunset</code> header (RFC 8594) carries the date the version stops responding — never
+			less than <strong>180 days</strong> after the <code>Deprecation</code> date.
+		</li>
+		<li>
+			The deprecated version keeps serving unchanged until its sunset date. Nothing is removed
+			silently, and no breaking change ever lands inside a live version.
+		</li>
+		<li>
+			The notice is repeated in the OpenAPI description, in <a href="/llms.txt">llms.txt</a>, and on
+			this page.
+		</li>
+	</ul>
+	<p>
+		After the sunset date the path returns <code>410 Gone</code> with the same JSON error envelope,
+		whose <code>hint</code> names the successor endpoint. Report a problem to
 		<a href="mailto:{siteConfig.email}">{siteConfig.email}</a>.
+	</p>
+	<p>
+		<strong>Current status:</strong> <code>v1</code> is current and not deprecated. No sunset date is
+		set.
 	</p>
 </DocPage>

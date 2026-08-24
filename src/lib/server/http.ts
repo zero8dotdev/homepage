@@ -25,13 +25,38 @@ const STATUS_FOR: Record<ApiErrorCode, number> = {
 	internal_error: 500
 };
 
+/**
+ * Fair-use ceiling. Nothing is enforced today, but the limit is advertised on
+ * every response (RFC 9331 `RateLimit-*`, plus the older `X-RateLimit-*` spelling)
+ * so a client can pace itself instead of discovering a limit by tripping one.
+ */
+export const RATE_LIMIT = { limit: 60, window: 60 };
+
+const DEPRECATION_POLICY = 'https://zero8.dev/developers#versioning-and-deprecation';
+
 const BASE_HEADERS: Record<string, string> = {
 	'Content-Type': 'application/json; charset=utf-8',
 	'Access-Control-Allow-Origin': '*',
 	'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
 	'Access-Control-Allow-Headers': 'Accept, Content-Type',
+	'Access-Control-Expose-Headers':
+		'RateLimit, RateLimit-Policy, RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset, X-Api-Version, Link',
 	'X-Api-Version': API_VERSION,
-	Link: `<${OPENAPI_URL}>; rel="service-desc"; type="application/vnd.oai.openapi+json"`
+	'X-Api-Deprecated': 'false',
+	'RateLimit-Policy': `default;q=${RATE_LIMIT.limit};w=${RATE_LIMIT.window}`,
+	RateLimit: `default;r=${RATE_LIMIT.limit};t=${RATE_LIMIT.window}`,
+	'RateLimit-Limit': String(RATE_LIMIT.limit),
+	'RateLimit-Remaining': String(RATE_LIMIT.limit),
+	'RateLimit-Reset': String(RATE_LIMIT.window),
+	'X-RateLimit-Limit': String(RATE_LIMIT.limit),
+	'X-RateLimit-Remaining': String(RATE_LIMIT.limit),
+	'X-RateLimit-Reset': String(RATE_LIMIT.window),
+	Link: [
+		`<${OPENAPI_URL}>; rel="service-desc"; type="application/vnd.oai.openapi+json"`,
+		`<${API_DOCS}>; rel="service-doc"; type="text/html"`,
+		`<${DEPRECATION_POLICY}>; rel="deprecation"; type="text/html"`,
+		'<https://zero8.dev/.well-known/api-catalog>; rel="api-catalog"'
+	].join(', ')
 };
 
 /** 200 JSON with caching and CORS already set. */

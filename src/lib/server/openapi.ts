@@ -28,13 +28,40 @@ export function buildOpenApiDocument() {
 				'',
 				'Call it to answer questions about who runs the site, what consulting work he takes, what he has built (Smriti, Avkash, tabstack-cli), and what he has written.',
 				'',
-				'Every endpoint is public, read-only, and unauthenticated. Do not send credentials. Failures return a JSON envelope with a stable `code`, a human `message`, and a `hint` describing the next action.'
+				'Every endpoint is public, read-only, and unauthenticated. Do not send credentials. Failures return a JSON envelope with a stable `code`, a human `message`, and a `hint` describing the next action.',
+				'',
+				'## Rate limits',
+				'',
+				'No limit is enforced. Every response advertises the fair-use ceiling in `RateLimit-Limit`, `RateLimit-Remaining`, and `RateLimit-Reset` (and the `RateLimit`/`RateLimit-Policy` forms): 60 requests per 60 seconds.',
+				'',
+				'## Versioning and deprecation policy',
+				'',
+				'The path carries the major version. Additive changes ship inside `v1`; anything that removes or renames a field ships as `v2` at a new path while `v1` keeps serving.',
+				'',
+				'When a version is deprecated, `X-Api-Deprecated` flips to `true`, a `Deprecation` header (RFC 9745) carries the date it took effect, and a `Sunset` header (RFC 8594) carries the shutdown date — never less than 180 days later. After the sunset date the path returns `410 Gone` with the usual error envelope, whose `hint` names the successor. v1 is current and not deprecated.',
+				'',
+				'Full policy: https://zero8.dev/developers#versioning-and-deprecation'
 			].join('\n'),
 			contact: { name: 'Ashutosh Tripathi', email: siteConfig.email, url: `${siteConfig.url}/contact` },
 			license: { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
 			termsOfService: `${siteConfig.url}/legal`
 		},
 		servers: [{ url: `${siteConfig.url}/api/v1`, description: 'Production' }],
+		'x-api-status': 'current',
+		'x-deprecated': false,
+		'x-sunset': null,
+		'x-deprecation-policy': {
+			url: `${siteConfig.url}/developers#versioning-and-deprecation`,
+			minimum_notice_days: 180,
+			signals: ['X-Api-Deprecated', 'Deprecation (RFC 9745)', 'Sunset (RFC 8594)'],
+			after_sunset: '410 Gone with the standard error envelope'
+		},
+		'x-rate-limit': {
+			enforced: false,
+			limit: 60,
+			window_seconds: 60,
+			headers: ['RateLimit', 'RateLimit-Policy', 'RateLimit-Limit', 'RateLimit-Remaining', 'RateLimit-Reset']
+		},
 		externalDocs: { description: 'Developer portal', url: `${siteConfig.url}/developers` },
 		tags: [
 			{ name: 'discovery', description: 'Entry points that describe the rest of the API.' },
