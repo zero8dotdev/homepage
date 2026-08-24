@@ -120,12 +120,40 @@ curl -s {siteConfig.url}/blog.md</code></pre>
 		{#each agentGuidance.whenNotToUse as line}<li>{line}</li>{/each}
 	</ul>
 
+	<h2 id="mcp">MCP server</h2>
+	<p>
+		The same data is exposed over the Model Context Protocol at
+		<code>{siteConfig.url}/mcp</code> (Streamable HTTP). It is stateless, read-only, and needs no
+		authentication — POST JSON-RPC 2.0 and read the reply; no session is issued.
+	</p>
+	<pre><code>{`curl -s -X POST ${siteConfig.url}/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | jq '.result.tools[].name'`}</code></pre>
+	<table>
+		<thead><tr><th>Tool</th><th>Returns</th></tr></thead>
+		<tbody>
+			<tr><td><code>zero8_get_profile</code></td><td>Identity, expertise, availability, contact.</td></tr>
+			<tr><td><code>zero8_list_posts</code></td><td>Published writing, optionally filtered by tag.</td></tr>
+			<tr><td><code>zero8_get_post</code></td><td>One post in full Markdown.</td></tr>
+			<tr><td><code>zero8_search_writing</code></td><td>Relevance-ranked search over the writing.</td></tr>
+			<tr><td><code>zero8_list_projects</code></td><td>Projects, optionally filtered by status.</td></tr>
+		</tbody>
+	</table>
+	<p>
+		Descriptors: <a href="/.well-known/mcp/server-card.json">server card</a> ·
+		<a href="/server.json">registry manifest</a> ·
+		<a href="/.well-known/ai-catalog.json">AI catalog</a>
+	</p>
+
 	<h2>Other machine surfaces</h2>
 	<ul>
 		<li><a href="/llms.txt">/llms.txt</a> — site guide for agents, in one request</li>
 		<li><a href="/llms-full.txt">/llms-full.txt</a> — the same guide with every post inlined</li>
 		<li><a href="/.well-known/agent-instructions">/.well-known/agent-instructions</a> — when to use this site, and how</li>
 		<li><a href="/.well-known/api-catalog">/.well-known/api-catalog</a> — RFC 9727 API catalog</li>
+		<li><a href="/.well-known/ai-catalog.json">/.well-known/ai-catalog.json</a> — every AI-facing surface in one document</li>
+		<li><a href="/mcp">/mcp</a> — Streamable HTTP MCP server (read-only, no auth)</li>
+		<li><a href="/server.json">/server.json</a> — MCP registry manifest</li>
 		<li><a href="/robots.txt">/robots.txt</a> — crawl policy (all major AI crawlers allowed)</li>
 		<li><a href="/sitemap.xml">/sitemap.xml</a> — every canonical URL</li>
 		<li><a href="/feed.xml">/feed.xml</a> — RSS for new writing</li>

@@ -45,6 +45,10 @@ ${agentGuidance.howToCall.map((l) => `- ${l}`).join('\n')}
 - [zero8.dev agent instructions](${U}/.well-known/agent-instructions) — when to reach for this site, and the rules for automated clients
 - [zero8.dev API catalog (RFC 9727)](${U}/.well-known/api-catalog) — machine-readable link set for the API surface
 - [zero8.dev full text index](${U}/llms-full.txt) — this guide with every post inlined, for one-request ingestion
+- [zero8.dev MCP server](${U}/mcp) — Streamable HTTP, stateless, read-only, no authentication. Tools: \`zero8_get_profile\`, \`zero8_list_posts\`, \`zero8_get_post\`, \`zero8_search_writing\`, \`zero8_list_projects\`
+- [zero8.dev MCP server card](${U}/.well-known/mcp/server-card.json) — tool names, input schemas, and usage instructions
+- [zero8.dev MCP registry manifest](${U}/server.json) — install descriptor for MCP registries and clients
+- [zero8.dev AI catalog](${U}/.well-known/ai-catalog.json) — every AI-facing surface this origin publishes, in one document
 - Authentication: none. Every endpoint is public and read-only. Never send credentials to zero8.dev.
 - Rate limit: not enforced. Fair use is roughly 60 requests per minute.
 

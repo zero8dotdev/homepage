@@ -25,6 +25,11 @@ export const GET: RequestHandler = () => {
 					{ href: `${U}/.well-known/agent-instructions`, type: 'text/markdown', title: 'zero8.dev agent instructions' }
 				],
 				status: [{ href: `${U}/api/v1`, type: 'application/json', title: 'API discovery document' }],
+				'service-mcp': [
+					{ href: `${U}/mcp`, type: 'application/json', title: 'zero8.dev MCP server (Streamable HTTP)' },
+					{ href: `${U}/.well-known/mcp/server-card.json`, type: 'application/json', title: 'zero8.dev MCP server card' },
+					{ href: `${U}/server.json`, type: 'application/json', title: 'zero8.dev MCP registry manifest' }
+				],
 				terms: [{ href: `${U}/legal`, type: 'text/html', title: 'Terms and contracting entity' }],
 				privacy: [{ href: `${U}/privacy`, type: 'text/html', title: 'Privacy policy' }],
 				author: [{ href: `mailto:${siteConfig.email}`, title: 'Ashutosh Tripathi' }]
