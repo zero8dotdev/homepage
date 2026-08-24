@@ -1,39 +1,32 @@
 import type { RequestHandler } from '@sveltejs/kit';
-import { getAllPosts, getAllTags } from '$lib/data/posts';
+import { getAllPosts } from '$lib/data/posts';
 import { siteConfig } from '$lib/data/site';
 
+// Honest lastmod only: posts report their real publish/update date, static
+// pages report the date they last materially changed. No changefreq/priority
+// (Google ignores both), no tag pages (thin archives — linked for navigation,
+// not advertised for indexing). A sitemap that claims everything changed
+// "today" teaches Google to distrust all of its freshness signals.
 export const GET: RequestHandler = () => {
 	const posts = getAllPosts();
-	const today = new Date().toISOString().split('T')[0];
 
 	const staticPages = [
-		{ loc: `${siteConfig.url}/`, priority: '1.0', changefreq: 'weekly', lastmod: today },
-		{ loc: `${siteConfig.url}/work`, priority: '0.9', changefreq: 'monthly', lastmod: today },
-		{ loc: `${siteConfig.url}/blog`, priority: '0.8', changefreq: 'weekly', lastmod: today },
-		{ loc: `${siteConfig.url}/legal`, priority: '0.3', changefreq: 'yearly', lastmod: today }
+		{ loc: `${siteConfig.url}/`, lastmod: '2026-08-22' },
+		{ loc: `${siteConfig.url}/work`, lastmod: '2026-06-16' },
+		{ loc: `${siteConfig.url}/blog`, lastmod: posts[0]?.date ?? '2026-08-21' },
+		{ loc: `${siteConfig.url}/legal`, lastmod: '2026-06-16' }
 	];
 
-	const postPages = posts.map(({ slug, date }) => ({
-		loc: `${siteConfig.url}/blog/${slug}`,
-		priority: '0.7',
-		changefreq: 'monthly',
-		lastmod: date ? new Date(date).toISOString().split('T')[0] : today
+	const postPages = posts.map((post) => ({
+		loc: `${siteConfig.url}/blog/${post.slug}`,
+		lastmod: post.updated ?? post.date
 	}));
 
-	const tagPages = getAllTags().map(({ tag }) => ({
-		loc: `${siteConfig.url}/blog/tag/${tag}`,
-		priority: '0.4',
-		changefreq: 'weekly',
-		lastmod: today
-	}));
-
-	const urls = [...staticPages, ...postPages, ...tagPages]
+	const urls = [...staticPages, ...postPages]
 		.map(
-			({ loc, priority, changefreq, lastmod }) => `  <url>
+			({ loc, lastmod }) => `  <url>
     <loc>${loc}</loc>
     <lastmod>${lastmod}</lastmod>
-    <changefreq>${changefreq}</changefreq>
-    <priority>${priority}</priority>
   </url>`
 		)
 		.join('\n');

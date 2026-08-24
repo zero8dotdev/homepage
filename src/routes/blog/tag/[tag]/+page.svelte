@@ -24,6 +24,8 @@
 <svelte:head>
 	<title>{data.tag} · Writing · zero8.dev</title>
 	<meta name="description" content="Articles on {data.tag} — deep dives on developer tools, AI systems, and software engineering from Ashutosh Tripathi." />
+	<!-- Thin archive pages: keep them navigable and crawlable, but out of the index -->
+	<meta name="robots" content="noindex, follow" />
 	<link rel="canonical" href="{siteConfig.url}/blog/tag/{data.tag}" />
 	<meta property="og:title" content="{data.tag} · Writing · zero8.dev" />
 	<meta property="og:description" content="Articles on {data.tag} — deep dives on developer tools, AI systems, and software engineering from Ashutosh Tripathi." />
