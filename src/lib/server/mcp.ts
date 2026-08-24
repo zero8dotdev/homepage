@@ -12,7 +12,11 @@ import { getAllTags } from '$lib/data/posts';
 import { listPostResources, findPost, getPostMarkdown, searchPosts, projectId } from '$lib/server/content';
 import { profiles } from '$lib/data/schema';
 
-export const PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
+// Newest first. A tools-only server behaves identically across all of these,
+// so we echo back whatever the client asked for when we recognise it rather
+// than forcing a downgrade the client may refuse.
+export const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
+export const LATEST_PROTOCOL_VERSION = PROTOCOL_VERSIONS[1];
 
 export const SERVER_INFO = {
 	name: 'zero8-dev',
@@ -208,7 +212,7 @@ export function handleRpc(msg: Record<string, unknown>): Record<string, unknown>
 		case 'initialize': {
 			const asked = String(params?.protocolVersion ?? '');
 			return rpc(id, {
-				protocolVersion: PROTOCOL_VERSIONS.includes(asked) ? asked : PROTOCOL_VERSIONS[0],
+				protocolVersion: PROTOCOL_VERSIONS.includes(asked) ? asked : LATEST_PROTOCOL_VERSION,
 				capabilities: { tools: { listChanged: false } },
 				serverInfo: SERVER_INFO,
 				instructions: INSTRUCTIONS
