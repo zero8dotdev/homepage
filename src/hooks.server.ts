@@ -27,15 +27,26 @@ function prefersMarkdown(accept: string | null): boolean {
 	return markdownQ > 0 && markdownQ > htmlQ;
 }
 
-function markdownResponse(body: string, status = 200) {
+/**
+ * @param ownUrl true when the Markdown lives at its own path (`<page>.md`),
+ * false when it was negotiated at a URL that also serves HTML.
+ *
+ * Vary: Accept is correct and we always send it, but Cloudflare's shared cache
+ * ignores every Vary except Accept-Encoding — so a negotiated Markdown response
+ * with a public max-age gets stored under the HTML URL and then served to
+ * browsers. Negotiated responses therefore stay out of shared caches entirely;
+ * only the distinct `.md` URLs are cacheable.
+ */
+function markdownResponse(body: string, status = 200, ownUrl = false) {
 	return new Response(body, {
 		status,
 		headers: {
 			'Content-Type': 'text/markdown; charset=utf-8',
-			// Without this, a shared cache can hand the HTML variant to an agent
-			// asking for Markdown, depending on which landed in cache first.
 			Vary: 'Accept, Accept-Encoding',
-			'Cache-Control': status === 200 ? 'public, max-age=900, stale-while-revalidate=86400' : 'no-store',
+			'Cache-Control':
+				status === 200 && ownUrl
+					? 'public, max-age=900, stale-while-revalidate=86400'
+					: 'private, no-store',
 			'X-Content-Type-Options': 'nosniff',
 			'Access-Control-Allow-Origin': '*'
 		}
@@ -69,10 +80,11 @@ export const handle: Handle = async ({ event, resolve }) => {
 	// Markdown representations. `<path>.md` is an explicit request; the same
 	// content is served from the canonical URL under Accept negotiation.
 	const wantsMarkdown = prefersMarkdown(event.request.headers.get('accept'));
-	if (path.endsWith('.md') || wantsMarkdown) {
+	const isMdUrl = path.endsWith('.md');
+	if (isMdUrl || wantsMarkdown) {
 		const md = markdownFor(path);
-		if (md) return markdownResponse(md);
-		if (path.endsWith('.md')) return markdownResponse(notFoundMarkdown(path), 404);
+		if (md) return markdownResponse(md, 200, isMdUrl);
+		if (isMdUrl) return markdownResponse(notFoundMarkdown(path), 404, true);
 	}
 
 	const response = await resolve(event);
