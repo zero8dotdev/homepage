@@ -7,7 +7,7 @@
   export let secondaryLabel = 'See my work →';
 </script>
 
-<header class="hero">
+<section class="hero">
   <div class="kicker">{kicker}</div>
   <h1 class="h1">I build software people can <span class="peach">reason about.</span></h1>
   <p class="lede">Developer tools and AI-native systems. I design the infrastructure that lets
@@ -16,7 +16,7 @@
     <Button variant="primary" href={primaryHref}>{primaryLabel}</Button>
     <Button variant="ghost" href={secondaryHref}>{secondaryLabel}</Button>
   </div>
-</header>
+</section>
 
 <style>
   .hero { padding-bottom: 80px; border-bottom: 1px solid var(--hairline); margin-bottom: 64px; }

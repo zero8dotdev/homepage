@@ -8,7 +8,7 @@
   export let tags = [];
 </script>
 
-<header class="header">
+<section class="header">
   {#if tags.length}
     <div class="tags">
       {#each tags as t}<Tag href="/blog/tag/{t}">{t}</Tag>{/each}
@@ -20,7 +20,7 @@
     {#if read}<span>{read}</span><span class="sep">·</span>{/if}
     <span>{author}</span>
   </div>
-</header>
+</section>
 
 <style>
   .header {

@@ -8,7 +8,7 @@
 
 <div class="page">
   <TopNav {active} />
-  <main class="main">
+  <main id="main" class="main">
     <Hero />
     <slot />
   </main>

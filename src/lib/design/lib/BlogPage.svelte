@@ -14,7 +14,7 @@
 
 <div class="page">
   <BlogNav {backHref} />
-  <main class="main">
+  <main id="main" class="main">
     <BlogHeader {title} {date} {read} {author} {tags} />
     <BlogBody>
       <slot />
