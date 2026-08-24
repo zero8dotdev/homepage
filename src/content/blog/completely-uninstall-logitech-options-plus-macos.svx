@@ -275,6 +275,7 @@ All of these should come back empty. Your mouse keeps working as a standard Blue
 ## Using a Logitech mouse without Logitech Options
 
 - **[BetterMouse](https://better-mouse.com)** — lightweight, native macOS app for button remapping, scroll customization, and gesture support. No telemetry, no AI prompt builders, no Zoom bridges. This is what I use now.
+- **[OpenLogi](https://github.com/AprilNEA/OpenLogi)** — open-source, native, local-first alternative to Options+ written in Rust. Early but promising, and philosophically the opposite of everything in the table above.
 - **macOS built-in** — System Settings → Mouse covers basic tracking speed and button configuration, free.
 
 ## The lesson
