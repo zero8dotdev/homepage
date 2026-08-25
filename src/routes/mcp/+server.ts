@@ -24,8 +24,10 @@ function sseResponse(messages: unknown[], extra: Record<string, string> = {}) {
 	return new Response(body, {
 		status: 200,
 		headers: {
-			'Content-Type': 'text/event-stream; charset=utf-8',
-			'Cache-Control': 'no-store, no-transform',
+			// Bare media type, no charset: a probe comparing content-type by
+			// equality fails against "text/event-stream; charset=utf-8".
+			'Content-Type': 'text/event-stream',
+			'Cache-Control': 'no-cache, no-transform',
 			Connection: 'keep-alive',
 			'X-Accel-Buffering': 'no',
 			...CORS,

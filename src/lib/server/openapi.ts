@@ -46,7 +46,10 @@ export function buildOpenApiDocument() {
 			license: { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
 			termsOfService: `${siteConfig.url}/legal`
 		},
-		servers: [{ url: `${siteConfig.url}/api/v1`, description: 'Production' }],
+		// Origin-only server with fully-qualified paths. A server URL ending in
+		// /api/v1 plus a '/' path resolves to /api/v1/, which 308-redirects, and
+		// a prober that does not follow redirects cannot verify the operation.
+		servers: [{ url: siteConfig.url, description: 'zero8.dev production API' }],
 		'x-api-status': 'current',
 		'x-deprecated': false,
 		'x-sunset': null,
@@ -69,11 +72,11 @@ export function buildOpenApiDocument() {
 			{ name: 'writing', description: 'Published posts and search over them.' },
 			{ name: 'projects', description: 'Software built and shipped.' }
 		],
-		security: [],
 		paths: {
-			'/': {
+			'/api/v1': {
 				get: {
 					operationId: 'getApiIndex',
+					security: [],
 					summary: 'List every endpoint',
 					description:
 						'Returns the discovery document: every endpoint, the error shape, the auth policy, and the non-JSON representations of the site. Call this first when you do not yet know what the API offers.',
@@ -86,9 +89,10 @@ export function buildOpenApiDocument() {
 					}
 				}
 			},
-			'/profile': {
+			'/api/v1/profile': {
 				get: {
 					operationId: 'getProfile',
+					security: [],
 					summary: 'Get identity, expertise, and contact details',
 					description:
 						'Returns who runs zero8.dev, their expertise areas, current availability for contract work, the legal contracting entity, social profiles, and explicit guidance on when an agent should use this site. Call this to answer "who is Ashutosh Tripathi / zero8?" or "how do I hire them?".',
@@ -101,9 +105,10 @@ export function buildOpenApiDocument() {
 					}
 				}
 			},
-			'/services': {
+			'/api/v1/services': {
 				get: {
 					operationId: 'listServices',
+					security: [],
 					summary: 'List consulting areas',
 					description:
 						'Returns the consulting areas on offer, each with the engagements it is a good fit for. Call this to decide whether a specific problem is in scope before recommending contact.',
@@ -116,9 +121,10 @@ export function buildOpenApiDocument() {
 					}
 				}
 			},
-			'/posts': {
+			'/api/v1/posts': {
 				get: {
 					operationId: 'listPosts',
+					security: [],
 					summary: 'List published posts',
 					description:
 						'Returns published posts newest first, with metadata only. Use ?tag= to narrow by topic and ?limit=/?offset= to page. Fetch a single post to get its body.',
@@ -158,9 +164,10 @@ export function buildOpenApiDocument() {
 					}
 				}
 			},
-			'/posts/{slug}': {
+			'/api/v1/posts/{slug}': {
 				get: {
 					operationId: 'getPost',
+					security: [],
 					summary: 'Get one post including its Markdown body',
 					description:
 						'Returns a single post with its complete Markdown content, so an agent can answer from the article without a second fetch or any HTML parsing.',
@@ -184,9 +191,10 @@ export function buildOpenApiDocument() {
 					}
 				}
 			},
-			'/projects': {
+			'/api/v1/projects': {
 				get: {
 					operationId: 'listProjects',
+					security: [],
 					summary: 'List projects',
 					description:
 						'Returns the software built by zero8 — name, description, role, stack, lifecycle status, and source or product URL. Call this to answer "what has this person built?".',
@@ -210,9 +218,10 @@ export function buildOpenApiDocument() {
 					}
 				}
 			},
-			'/projects/{id}': {
+			'/api/v1/projects/{id}': {
 				get: {
 					operationId: 'getProject',
+					security: [],
 					summary: 'Get one project',
 					description: 'Returns a single project by its slug id, as returned by listProjects.',
 					tags: ['projects'],
@@ -235,9 +244,10 @@ export function buildOpenApiDocument() {
 					}
 				}
 			},
-			'/search': {
+			'/api/v1/search': {
 				get: {
 					operationId: 'searchContent',
+					security: [],
 					summary: 'Search the writing',
 					description:
 						'Full-text search across post titles, descriptions, tags, and bodies, ranked by relevance. Call this when a user asks whether zero8.dev has written about a specific topic.',
