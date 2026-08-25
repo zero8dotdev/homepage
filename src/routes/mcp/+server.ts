@@ -42,9 +42,11 @@ function sseResponse(messages: unknown[], extra: Record<string, string> = {}) {
  * The reply is JSON, or SSE-framed when the client asked only for a stream.
  */
 export const POST: RequestHandler = async ({ request }) => {
-	const wantsSse = accepts(request, 'text/event-stream');
-	const wantsJson = accepts(request, 'application/json') || accepts(request, '*/*');
-	const sseOnly = wantsSse && !wantsJson;
+	// Reply with SSE whenever the client accepts it, not only when it accepts
+	// nothing else. Streamable HTTP treats SSE as the primary response mode and
+	// strict probes expect it; a client that asked for both and got bare JSON
+	// can fail the handshake outright.
+	const useSse = accepts(request, 'text/event-stream');
 
 	let payload: unknown;
 	try {
@@ -74,7 +76,7 @@ export const POST: RequestHandler = async ({ request }) => {
 		: (request.headers.get('mcp-protocol-version') ?? PROTOCOL_VERSIONS[1]);
 	const extra = { 'MCP-Protocol-Version': negotiated };
 
-	if (sseOnly) return sseResponse(replies, extra);
+	if (useSse) return sseResponse(replies, extra);
 	return jsonResponse(Array.isArray(payload) ? replies : replies[0], 200, extra);
 };
 
@@ -85,16 +87,21 @@ export const POST: RequestHandler = async ({ request }) => {
  * makes the endpoint readable in a browser.
  */
 export const GET: RequestHandler = ({ request }) => {
+	// Nothing here pushes, so we do not offer a server→client stream. The spec
+	// says say so with 405 rather than opening a stream that never delivers.
 	if (accepts(request, 'text/event-stream')) {
-		return new Response(': zero8.dev MCP server — no server-initiated messages\n\n', {
-			status: 200,
-			headers: {
-				'Content-Type': 'text/event-stream; charset=utf-8',
-				'Cache-Control': 'no-store, no-transform',
-				'X-Accel-Buffering': 'no',
-				...CORS
-			}
-		});
+		return jsonResponse(
+			{
+				jsonrpc: '2.0',
+				id: null,
+				error: {
+					code: -32601,
+					message: 'This server does not offer a server-initiated SSE stream. POST JSON-RPC messages to this URL instead.'
+				}
+			},
+			405,
+			{ Allow: 'POST, OPTIONS' }
+		);
 	}
 
 	return jsonResponse({
@@ -110,7 +117,7 @@ export const GET: RequestHandler = ({ request }) => {
 		server_card: `${siteConfig.url}/.well-known/mcp/server-card.json`,
 		registry_manifest: `${siteConfig.url}/server.json`,
 		documentation: `${siteConfig.url}/developers`,
-		note: 'POST JSON-RPC 2.0 messages to this URL. Stateless and read-only; no session id is issued.'
+		note: 'POST JSON-RPC 2.0 messages to this URL; replies are SSE-framed when you accept text/event-stream. Stateless and read-only; no session id is issued. GET does not open a stream.'
 	});
 };
 
