@@ -13,6 +13,12 @@
 	const pageTitle = titleWithBrand.length <= 60 ? titleWithBrand : data.meta.title;
 
 	const postUrl = `${siteConfig.url}/blog/${data.meta.slug ?? ''}`;
+
+	// Inbound syndication: this site is the original, so the canonical is the
+	// post's own URL. The `canonical` frontmatter field overrides it only for
+	// the <link rel="canonical">; og:url, the JSON-LD `url`/`mainEntityOfPage`,
+	// and sitemap.xml stay on postUrl, because those describe *this* page.
+	const canonicalUrl = data.meta.canonical ?? postUrl;
 	const postImage = data.meta.image
 		? `${siteConfig.url}${data.meta.image}`
 		: `${siteConfig.url}/og/blog/${data.meta.slug}`;
@@ -37,7 +43,7 @@
 <svelte:head>
 	<title>{pageTitle}</title>
 	<meta name="description" content={data.meta.description} />
-	<link rel="canonical" href={postUrl} />
+	<link rel="canonical" href={canonicalUrl} />
 	<meta property="og:title" content={pageTitle} />
 	<meta property="og:description" content={data.meta.description} />
 	<meta property="og:url" content={postUrl} />

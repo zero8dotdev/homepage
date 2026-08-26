@@ -11,6 +11,9 @@ export const postSchema = z.object({
 	image: z.string().optional(),
 	draft: z.boolean().optional().default(false),
 	updated: dateFormat.optional(),
+	// Overrides <link rel="canonical"> on the post page. Defaults to the post's
+	// own URL, which is what you want when zero8.dev is the original and copies
+	// elsewhere point back here. Set it only if a post is itself a republication.
 	canonical: z.url('Must be a valid URL').optional(),
 	author: z.string().optional(),
 	tags: z.array(z.string()).optional().default([]),
