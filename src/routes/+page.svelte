@@ -88,7 +88,7 @@
 
 <style>
 	.services {
-		margin: 72px 0 0;
+		margin-top: 72px;
 		padding-top: 56px;
 		border-top: 1px solid var(--hairline);
 	}
@@ -102,7 +102,7 @@
 	}
 	.services-heading {
 		font-family: var(--font-sans);
-		font-size: clamp(26px, 3.4vw, 38px);
+		font-size: clamp(26px, 3.2vw, 36px);
 		font-weight: 700;
 		letter-spacing: -0.03em;
 		line-height: 1.15;
@@ -154,6 +154,7 @@
 	}
 
 	.contact {
+		margin-top: 72px;
 		margin-bottom: 72px;
 		padding-top: 56px;
 		border-top: 1px solid var(--hairline);
@@ -168,12 +169,12 @@
 	}
 	.contact-heading {
 		font-family: var(--font-sans);
-		font-size: clamp(28px, 4vw, 44px);
+		font-size: clamp(26px, 3.2vw, 36px);
 		font-weight: 700;
 		letter-spacing: -0.03em;
-		line-height: 1.1;
+		line-height: 1.15;
 		color: var(--fg);
-		margin: 0 0 16px;
+		margin: 0 0 14px;
 	}
 	.contact-sub {
 		font-size: 16px;

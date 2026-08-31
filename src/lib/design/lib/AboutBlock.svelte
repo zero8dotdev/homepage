@@ -1,19 +1,30 @@
 <script>
+  export let kicker = 'about';
   export let title = "What I'm working on";
 </script>
 
 <section class="section">
+  <p class="kicker">{kicker}</p>
   <h2>{title}</h2>
   <slot />
 </section>
 
 <style>
-  .section { margin-bottom: 72px; }
+  .section { margin: 0; }
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--fg-faint);
+    margin: 0 0 16px;
+  }
   h2 {
     font-family: var(--font-sans);
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-size: clamp(26px, 3.2vw, 36px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
     margin: 0 0 24px;
     color: var(--fg);
   }
