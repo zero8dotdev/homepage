@@ -17,6 +17,7 @@
     menuOpen = false;
   }
 
+  /** @param {KeyboardEvent} e */
   function handleKey(e) {
     if (e.key === 'Escape') closeMenu();
   }
@@ -24,14 +25,14 @@
 
 <svelte:window on:keydown={handleKey} />
 
-<nav class="nav">
+<nav class="nav" aria-label="Main">
   <a href="/" class="brand" on:click={closeMenu}>
     <Logo size={28} />
     <span class="word">zero8<span class="dim">.dev</span></span>
   </a>
   <div class="links">
     {#each links as l}
-      <a href={l.href} class:active={l.label === active}>{l.label}</a>
+      <a href={l.href} class:active={l.label === active || l.href === active}>{l.label}</a>
     {/each}
     <a href={ctaHref} class="cta">{ctaLabel}</a>
   </div>
@@ -45,20 +46,20 @@
     <span class="bar" class:open={menuOpen}></span>
     <span class="bar" class:open={menuOpen}></span>
   </button>
+  {#if menuOpen}
+    <div class="mobile-links">
+      {#each links as l}
+        <a href={l.href} class:active={l.label === active || l.href === active} on:click={closeMenu}>{l.label}</a>
+      {/each}
+      <a href={ctaHref} class="cta" on:click={closeMenu}>{ctaLabel}</a>
+    </div>
+  {/if}
 </nav>
-
-{#if menuOpen}
-  <div class="mobile-links">
-    {#each links as l}
-      <a href={l.href} class:active={l.label === active} on:click={closeMenu}>{l.label}</a>
-    {/each}
-    <a href={ctaHref} class="cta" on:click={closeMenu}>{ctaLabel}</a>
-  </div>
-{/if}
 
 <style>
   .nav {
     display: flex; align-items: center; gap: 14px;
+    flex-wrap: wrap;
     padding: 24px 32px;
     border-bottom: 1px solid var(--hairline);
     background: var(--bg);
@@ -97,8 +98,8 @@
   .mobile-links {
     display: none;
     flex-direction: column;
-    padding: 8px 32px 24px;
-    border-bottom: 1px solid var(--hairline);
+    width: 100%;
+    padding-top: 8px;
     background: var(--bg);
     font-family: var(--font-mono);
     font-size: 14px;

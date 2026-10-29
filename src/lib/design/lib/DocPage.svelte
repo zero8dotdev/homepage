@@ -78,7 +78,7 @@
   .prose :global(code) {
     font-family: var(--font-mono);
     font-size: 13px;
-    background: var(--surface, rgba(128,128,128,0.12));
+    background: var(--bg-raised);
     padding: 2px 5px;
     border-radius: 4px;
   }
@@ -86,7 +86,7 @@
     font-family: var(--font-mono);
     font-size: 13px;
     line-height: 1.7;
-    background: var(--surface, rgba(128,128,128,0.12));
+    background: var(--bg-raised);
     padding: 16px;
     border-radius: 8px;
     overflow-x: auto;
@@ -99,7 +99,7 @@
   .prose :global(dl) { border-top: 1px solid var(--hairline); margin: 0 0 var(--s-6); }
   .prose :global(dl > div) { display: grid; grid-template-columns: 180px 1fr; gap: var(--s-4); padding: var(--s-4) 0; border-bottom: 1px solid var(--hairline); }
   .prose :global(dt) { font-family: var(--font-mono); font-size: 12px; color: var(--fg-faint); }
-  .prose :global(dd) { margin: 0; font-size: 15px; color: var(--fg); line-height: 1.6; }
+  .prose :global(dd) { margin: 0; font-size: 15px; color: var(--fg); line-height: 1.6; overflow-wrap: anywhere; }
 
   .agent-note {
     margin: var(--s-9) 0 0;
@@ -113,8 +113,8 @@
   .agent-note a { color: var(--fg-muted); }
   .agent-note code { font-size: 11.5px; }
 
-  @media (max-width: 560px) {
-    .column { padding: var(--s-7) var(--s-5) var(--s-8); }
+  @media (max-width: 640px) {
+    .column { padding: var(--s-7) 20px var(--s-8); }
     h1 { font-size: 30px; }
     .prose :global(dl > div) { grid-template-columns: 1fr; gap: var(--s-2); }
   }

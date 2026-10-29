@@ -9,7 +9,7 @@
 <style>
   .kicker {
     font-family: var(--font-mono);
-    font-size: 11.5px;
+    font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--fg-faint);

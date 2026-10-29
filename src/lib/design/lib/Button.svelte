@@ -2,6 +2,7 @@
   /** @type {'primary' | 'secondary' | 'ghost'} */
   export let variant = 'secondary';
   export let href = undefined;
+  /** @type {'button' | 'submit' | 'reset'} */
   export let type = 'button';
 </script>
 

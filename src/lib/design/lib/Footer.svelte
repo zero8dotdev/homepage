@@ -47,9 +47,7 @@
   }
   .row { display: flex; align-items: center; gap: 10px; }
   .word { font-family: var(--font-sans); font-weight: 600; font-size: 13px; color: var(--fg); }
-  .sep { font-family: var(--font-mono); color: var(--fg-faint); }
-  .meta { font-family: var(--font-mono); font-size: 12px; color: var(--fg-faint); }
-  .links { display: flex; align-items: center; gap: 18px; font-family: var(--font-mono); font-size: 12px; }
+  .links { display: flex; align-items: center; gap: 18px; font-family: var(--font-mono); font-size: 12px; flex-wrap: wrap; }
   .links a { color: var(--fg-muted); text-decoration: none; }
   .links a:hover { color: var(--peach-500); }
   .divider { color: var(--fg-faint); user-select: none; }
@@ -65,4 +63,8 @@
     text-underline-offset: 2px;
   }
   .legal-note a:hover { color: var(--peach-500); }
+
+  @media (max-width: 640px) {
+    .footer { padding: 24px 20px; }
+  }
 </style>

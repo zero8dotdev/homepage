@@ -22,7 +22,7 @@
   --text-muted:   rgba(255, 184, 168, 0.6);
   --text-faint:   rgba(255, 184, 168, 0.4);
   --hairline-soft:    rgba(255, 184, 168, 0.12);
-  --hairline-strong-: rgba(255, 184, 168, 0.24);
+  --hairline-strong-dark: rgba(255, 184, 168, 0.24);
 
   /* Coral tonal range (for hover/press) */
   --coral-soft:  #FFB29F;
@@ -38,7 +38,7 @@
   --ink-900:  var(--charcoal);
   --ink-800:  var(--charcoal-2);
   --ink-700:  var(--hairline-soft);
-  --ink-600:  var(--hairline-strong-);
+  --ink-600:  var(--hairline-strong-dark);
   --ink-500:  var(--text-faint);
   --ink-300:  var(--text-muted);
   --ink-100:  var(--text-strong);
@@ -164,7 +164,7 @@
   --fg-muted:   var(--text-muted);
   --fg-faint:   var(--text-faint);
   --hairline:   var(--hairline-soft);
-  --hairline-strong: var(--hairline-strong-);
+  --hairline-strong: var(--hairline-strong-dark);
   --accent:     var(--coral);
   --accent-hover: var(--coral-soft);
   --accent-press: var(--coral-press);

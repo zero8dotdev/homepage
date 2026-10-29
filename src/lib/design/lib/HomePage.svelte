@@ -18,4 +18,7 @@
 <style>
   .page { background: var(--bg); color: var(--fg); font-family: var(--font-body); flex: 1; display: flex; flex-direction: column; }
   .main { flex: 1; max-width: var(--wide-width); margin: 0 auto; width: 100%; padding: 80px 32px 64px; }
+  @media (max-width: 640px) {
+    .main { padding: 48px 20px 64px; }
+  }
 </style>

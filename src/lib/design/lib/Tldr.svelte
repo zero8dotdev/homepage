@@ -20,7 +20,7 @@
 	.bv-tldr-label {
 		font-family: var(--font-mono);
 		font-size: 12px;
-		letter-spacing: 0.12em;
+		letter-spacing: 0.08em;
 		color: var(--accent);
 		padding-top: var(--s-1);
 	}

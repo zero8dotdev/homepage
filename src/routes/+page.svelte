@@ -18,12 +18,12 @@
 			badge: p.badge
 		}));
 
-	const postItems = data.posts.map((p) => ({
+	const postItems = $derived(data.posts.map((p) => ({
 		date: p.date,
 		title: p.title,
 		read: p.readTime,
 		href: `/blog/${p.slug}`
-	}));
+	})));
 </script>
 
 <svelte:head>

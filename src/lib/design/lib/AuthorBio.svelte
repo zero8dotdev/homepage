@@ -8,12 +8,14 @@
 	let { name = '', avatar = '', bio = '', links = [] }: Props = $props();
 
 	let imgFailed = $state(false);
-	const initials = name
-		.split(/\s+/)
-		.filter(Boolean)
-		.slice(0, 2)
-		.map((w) => w[0]?.toUpperCase() ?? '')
-		.join('');
+	const initials = $derived(
+		name
+			.split(/\s+/)
+			.filter(Boolean)
+			.slice(0, 2)
+			.map((w) => w[0]?.toUpperCase() ?? '')
+			.join('')
+	);
 	const showImage = $derived(!!avatar && !imgFailed);
 </script>
 
@@ -76,8 +78,8 @@
 	}
 	.bv-author-kicker {
 		font-family: var(--font-mono);
-		font-size: 11px;
-		letter-spacing: 0.12em;
+		font-size: 12px;
+		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		color: var(--fg-faint);
 		margin-bottom: var(--s-2);

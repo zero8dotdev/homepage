@@ -22,7 +22,7 @@
   .hero { padding-bottom: 80px; border-bottom: 1px solid var(--hairline); margin-bottom: 64px; }
   .kicker {
     font-family: var(--font-mono);
-    font-size: 11.5px;
+    font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--fg-faint);
@@ -31,7 +31,7 @@
   }
   .h1 {
     font-family: var(--font-sans);
-    font-size: 56px;
+    font-size: clamp(34px, 7vw, 56px);
     font-weight: 700;
     letter-spacing: -0.035em;
     line-height: 1.05;

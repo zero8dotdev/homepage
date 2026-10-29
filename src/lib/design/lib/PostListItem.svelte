@@ -6,7 +6,7 @@
 </script>
 
 <li class="post">
-  <span class="date">{date}</span>
+  <time class="date" datetime={date}>{date}</time>
   <a {href} class="title">{title}</a>
   <span class="read">{read}</span>
 </li>

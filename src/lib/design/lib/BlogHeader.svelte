@@ -1,9 +1,10 @@
 <script>
   import Tag from './Tag.svelte';
+  import { author as siteAuthor } from '$lib/data/site';
   export let title = '';
   export let date = '';
   export let read = '';
-  export let author = 'Ashutosh Tripathi';
+  export let author = siteAuthor.name;
   /** @type {string[]} */
   export let tags = [];
 </script>
@@ -16,7 +17,7 @@
   {/if}
   <h1>{title}</h1>
   <div class="meta">
-    {#if date}<span>{date}</span><span class="sep">·</span>{/if}
+    {#if date}<time datetime={date}>{date}</time><span class="sep">·</span>{/if}
     {#if read}<span>{read}</span><span class="sep">·</span>{/if}
     <span>{author}</span>
   </div>

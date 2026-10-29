@@ -23,7 +23,7 @@ export const author = {
 	avatar: '',
 	bio: 'Software engineer focused on developer tools and AI-native systems. Co-founder and CTO of InboxStack (email deliverability intelligence) and creator of Smriti (shared memory for AI engineering teams). A decade across product engineering, video streaming, and developer experience. Based in India.',
 	links: [
-		{ label: 'GitHub', href: 'https://github.com/zero8dotdev' },
+		{ label: 'GitHub', href: 'https://github.com/ashu17706' },
 		{ label: 'Email', href: 'mailto:hello@zero8.dev' }
 	] as { label: string; href: string }[]
 };
