@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { TopNav, BlogHeader, BlogBody, Footer, PostListItem, Tldr, AuthorBio } from '$lib/design/lib';
+	import { TopNav, BlogHeader, BlogBody, Footer, PostListItem, Tldr, AuthorBio, WorkWithMe } from '$lib/design/lib';
 	import { siteConfig, author } from '$lib/data/site';
 	import { blogPostingSchema, breadcrumbSchema } from '$lib/data/schema';
 	import JsonLd from '$lib/components/JsonLd.svelte';
@@ -91,6 +91,7 @@
 		{@html data.html}
 	</BlogBody>
 	<AuthorBio name={author.name} avatar={author.avatar} bio={author.bio} links={author.links} />
+	<WorkWithMe email={siteConfig.email} context={data.meta.title} />
 	{#if data.related.length}
 		<section class="related" aria-label="Related posts">
 			<h2 class="related-label">More writing</h2>

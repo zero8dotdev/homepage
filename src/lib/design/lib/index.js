@@ -27,3 +27,4 @@ export { default as Callout }         from './Callout.svelte';
 export { default as PullQuote }       from './PullQuote.svelte';
 export { default as Figure }          from './Figure.svelte';
 export { default as AuthorBio }       from './AuthorBio.svelte';
+export { default as WorkWithMe }      from './WorkWithMe.svelte';
