@@ -1,6 +1,7 @@
 ---
 title: "The Tax Knowledge Most Solo Developers Never Get"
 description: "What 9 months at a leasing startup taught me about GST credits, car leasing, and device leasing. A practical guide for Indian solo founders."
+tldr: "Nine months as the founding engineer at a leasing startup turned every code branch into a tax rule. The compressed version: how Indian solo developers can use device leasing, car leasing, and input GST credits to legally claw back a meaningful chunk of revenue."
 date: "2026-03-31"
 featured: false
 draft: false

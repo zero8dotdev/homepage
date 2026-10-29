@@ -1,6 +1,7 @@
 ---
 title: "I uninstalled a mouse driver. It was twelve things."
 description: "A root daemon, Sentry telemetry, a Zoom bridge, an AI prompt builder — how to completely uninstall Logitech Options+ on macOS, every file included."
+tldr: "Logitech Options+ is not one app — it's a root daemon, Sentry telemetry, a Zoom bridge, an AI prompt builder, and a dozen launch artifacts that survive dragging it to the Trash. Here is the complete removal procedure for macOS, every file included."
 date: "2026-08-21"
 updated: "2026-08-21"
 draft: false

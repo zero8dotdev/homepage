@@ -1,6 +1,7 @@
 ---
 title: "India is Gmail's #1 market, and nobody's building for it"
 description: "Nobody in India reads email? The data on India's cloud business email market — 400M users, 82% Gmail share, world's worst deliverability — says otherwise."
+tldr: "A senior who has spent fifteen years in email deliverability told me nobody in India reads email. He is almost right — and the gap between almost-right and right turns out to be the most underbuilt opportunity in Indian SaaS."
 date: "2026-04-08"
 updated: "2026-08-21"
 featured: true

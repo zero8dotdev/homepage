@@ -1,6 +1,7 @@
 ---
 title: "I thought gcloud compute ssh was ssh. It's six things"
 description: "It pushes your SSH key into project metadata, makes four API calls, runs under four identities, and silently falls back to IAP. Here's what I missed."
+tldr: "gcloud compute ssh is six things wearing a trench coat. I let an agent drive a deploy with what I thought was a tightly scoped allowlist — turns out I'd authorised four API calls, four identities, and a silent IAP fallback. Here is the mental model I wish I'd had."
 date: "2026-05-06"
 draft: false
 tags: ["gcloud", "gcp", "ssh", "claude-code", "agentic-ai", "security"]

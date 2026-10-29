@@ -1,6 +1,7 @@
 ---
 title: "RCM on Import of Services from Foreign Cloud Providers"
 description: "Your Indian Pvt Ltd buys Anthropic, OpenAI, or Vercel and the invoice has no GST. That does not mean no GST liability. Here is exactly what the law says."
+tldr: "If your CA told you there's no GST on Anthropic, OpenAI, or Vercel invoices because the foreign vendor didn't charge IGST, that advice can attract 18% interest plus penalties on audit. The exact legal provisions, the B2B distinction, and the step-by-step compliance procedure."
 date: "2026-03-31"
 featured: true
 draft: false

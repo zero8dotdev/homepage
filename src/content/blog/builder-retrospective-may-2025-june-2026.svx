@@ -1,6 +1,7 @@
 ---
 title: "Builder Retrospective: May 2025 → June 2026"
 description: "I mined 2,200+ AI-coding sessions across four agents to see what a year of building actually taught me — mistakes, fixes, and the patterns that stuck."
+tldr: "I pointed twenty analysis agents at 2,269 of my own AI-coding sessions and a year of git history across twenty-plus repos, and asked what I actually learned. The answer was more honest than any retrospective written from memory — the mistakes, the fixes, and the patterns that stuck."
 date: "2026-06-11"
 featured: true
 draft: false

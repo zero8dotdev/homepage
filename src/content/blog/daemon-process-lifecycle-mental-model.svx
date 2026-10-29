@@ -1,6 +1,7 @@
 ---
 title: "I thought my daemon was one process. It's actually five."
 description: "A memory question turned into a native crash, a database lock, and a debugging script that hung itself. Five wrong assumptions about process lifecycle."
+tldr: "A simple question — how much memory does my daemon use? — surfaced four bugs, a native crash, and a database lock. The daemon I thought was one process is actually five, and each bug broke a different assumption about process lifecycle I didn't know I was carrying."
 date: "2026-07-25"
 draft: false
 tags: ["smriti", "daemon", "process-management", "sqlite", "bun", "developer-tools", "debugging"]

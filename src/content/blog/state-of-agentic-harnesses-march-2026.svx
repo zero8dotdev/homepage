@@ -1,6 +1,7 @@
 ---
 title: "State of Agentic Harnesses — March 2026"
 description: "The most popular AI coding agents ranked by GitHub stars, with a feature comparison across models, MCP support, autonomy, and pricing."
+tldr: "A snapshot of the agentic coding landscape as it stands in March 2026 — the top harnesses ranked by GitHub stars, with a side-by-side comparison of models, MCP support, autonomy modes, and pricing. Where the field is heading and where the gaps are."
 date: "2026-03-26"
 featured: true
 draft: false

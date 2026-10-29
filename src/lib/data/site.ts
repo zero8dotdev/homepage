@@ -17,6 +17,17 @@ export const siteConfig = {
 	}
 };
 
+export const author = {
+	name: 'Ashutosh Tripathi',
+	// No portrait asset yet — AuthorBio falls back to initials until one lands in static/.
+	avatar: '',
+	bio: 'Software engineer focused on developer tools and AI-native systems. Co-founder and CTO of InboxStack (email deliverability intelligence) and creator of Smriti (shared memory for AI engineering teams). A decade across product engineering, video streaming, and developer experience. Based in India.',
+	links: [
+		{ label: 'GitHub', href: 'https://github.com/zero8dotdev' },
+		{ label: 'Email', href: 'mailto:hello@zero8.dev' }
+	] as { label: string; href: string }[]
+};
+
 export const company = {
 	legalName: 'Zero8 Dot Dev Pvt. Ltd.',
 	cin: 'U62011UT2024PTC016718',

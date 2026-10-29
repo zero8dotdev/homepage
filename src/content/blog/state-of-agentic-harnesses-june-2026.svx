@@ -1,6 +1,7 @@
 ---
 title: "State of Agentic Harnesses — June 2026"
 description: "March predictions scored: the leaderboard reshuffled, Windsurf became Devin Desktop, Gemini CLI sunset for Antigravity. Where harnesses are headed."
+tldr: "Eleven weeks after the March snapshot, two of the ten harnesses in that comparison no longer exist under the same name. The updated leaderboard, a scorecard of our March predictions, and what the churn says: brands are unstable while capabilities converge."
 date: "2026-06-12"
 featured: true
 draft: false

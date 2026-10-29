@@ -6,6 +6,9 @@ export const postSchema = z.object({
 	title: z.string().min(1, 'Required').max(70, 'Exceeds 70 chars (SEO title limit)'),
 	description: z.string().min(50, 'Too short (min 50 chars)').max(155, 'Exceeds 155 chars (meta description limit)'),
 	date: dateFormat,
+	// Rendered as the TL;DR box between the post header and body. Written for
+	// skimmers and AI engines: 1–3 sentences that answer the post directly.
+	tldr: z.string().min(50, 'Too short to be a useful TL;DR').optional(),
 	readTime: z.string().optional(),
 	featured: z.boolean().optional().default(false),
 	image: z.string().optional(),

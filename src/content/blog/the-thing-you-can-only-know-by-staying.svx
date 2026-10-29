@@ -1,6 +1,7 @@
 ---
 title: "The thing you can only know by staying"
 description: "What you only learn by living with a project long enough to watch your own old code break under conditions you didn't notice arriving."
+tldr: "A stray ps -ef showed 42 copies of my own ingest process running at once. The bug wasn't new code — it was old code meeting conditions that didn't exist when I wrote it. Some knowledge only arrives by living with a project long enough to watch it break."
 date: "2026-05-18"
 featured: false
 draft: false

@@ -1,6 +1,7 @@
 ---
 title: "15 packages, 1 dev. The dependency graph is the architecture."
 description: "Most monorepo content assumes you have teams. I have domains. Here's why a 15-package Turborepo monorepo is a thinking tool, not a code org choice."
+tldr: "Most monorepo advice assumes teams that need to coordinate. I have no teams — I have domains. Fifteen packages, one developer, a 30-line turbo.json: why the dependency graph is the real architecture, and what that structure buys a solo founder."
 date: "2026-05-27"
 draft: false
 tags: ["monorepo", "turborepo", "architecture", "developer-tools"]

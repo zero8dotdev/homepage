@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { TopNav, BlogHeader, BlogBody, Footer, PostListItem } from '$lib/design/lib';
-	import { siteConfig } from '$lib/data/site';
+	import { TopNav, BlogHeader, BlogBody, Footer, PostListItem, Tldr, AuthorBio } from '$lib/design/lib';
+	import { siteConfig, author } from '$lib/data/site';
 	import { blogPostingSchema, breadcrumbSchema } from '$lib/data/schema';
 	import JsonLd from '$lib/components/JsonLd.svelte';
 	import type { PageData } from './$types';
@@ -9,35 +9,43 @@
 
 	// Keep <title> within ~60 chars: drop the brand suffix when it would
 	// push past the limit and get truncated in search results.
-	const titleWithBrand = `${data.meta.title} · zero8.dev`;
-	const pageTitle = titleWithBrand.length <= 60 ? titleWithBrand : data.meta.title;
+	// All of these are $derived so they track `data` across client-side
+	// navigations between posts (e.g. via the related-posts links).
+	const titleWithBrand = $derived(`${data.meta.title} · zero8.dev`);
+	const pageTitle = $derived(titleWithBrand.length <= 60 ? titleWithBrand : data.meta.title);
 
-	const postUrl = `${siteConfig.url}/blog/${data.meta.slug ?? ''}`;
+	const postUrl = $derived(`${siteConfig.url}/blog/${data.meta.slug ?? ''}`);
 
 	// Inbound syndication: this site is the original, so the canonical is the
 	// post's own URL. The `canonical` frontmatter field overrides it only for
 	// the <link rel="canonical">; og:url, the JSON-LD `url`/`mainEntityOfPage`,
 	// and sitemap.xml stay on postUrl, because those describe *this* page.
-	const canonicalUrl = data.meta.canonical ?? postUrl;
-	const postImage = data.meta.image
-		? `${siteConfig.url}${data.meta.image}`
-		: `${siteConfig.url}/og/blog/${data.meta.slug}`;
+	const canonicalUrl = $derived(data.meta.canonical ?? postUrl);
+	const postImage = $derived(
+		data.meta.image
+			? `${siteConfig.url}${data.meta.image}`
+			: `${siteConfig.url}/og/blog/${data.meta.slug}`
+	);
 
-	const articleSchema = blogPostingSchema({
-		title: data.meta.title,
-		description: data.meta.description,
-		url: postUrl,
-		image: postImage,
-		datePublished: data.meta.date,
-		dateModified: data.meta.updated,
-		tags: data.meta.tags
-	});
+	const articleSchema = $derived(
+		blogPostingSchema({
+			title: data.meta.title,
+			description: data.meta.description,
+			url: postUrl,
+			image: postImage,
+			datePublished: data.meta.date,
+			dateModified: data.meta.updated,
+			tags: data.meta.tags
+		})
+	);
 
-	const breadcrumbs = breadcrumbSchema([
-		{ name: 'Home', url: siteConfig.url },
-		{ name: 'Writing', url: `${siteConfig.url}/blog` },
-		{ name: data.meta.title }
-	]);
+	const breadcrumbs = $derived(
+		breadcrumbSchema([
+			{ name: 'Home', url: siteConfig.url },
+			{ name: 'Writing', url: `${siteConfig.url}/blog` },
+			{ name: data.meta.title }
+		])
+	);
 </script>
 
 <svelte:head>
@@ -49,14 +57,16 @@
 	<meta property="og:url" content={postUrl} />
 	<meta property="og:type" content="article" />
 	<meta property="og:image" content={postImage} />
-	<meta property="og:image:width" content="{siteConfig.ogImage.width}" />
-	<meta property="og:image:height" content="{siteConfig.ogImage.height}" />
+	<meta property="og:image:width" content={String(siteConfig.ogImage.width)} />
+	<meta property="og:image:height" content={String(siteConfig.ogImage.height)} />
+	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={pageTitle} />
 	<meta name="twitter:description" content={data.meta.description} />
 	<meta name="twitter:image" content={postImage} />
-	{#if data.meta.tags?.length}
-		<meta property="article:tag" content={data.meta.tags.join(', ')} />
-	{/if}
+	<!-- Open Graph spec: one article:tag per tag, not a comma-joined list -->
+	{#each data.meta.tags ?? [] as t}
+		<meta property="article:tag" content={t} />
+	{/each}
 	<meta property="article:published_time" content={data.meta.date} />
 	{#if data.meta.updated}
 		<meta property="article:modified_time" content={data.meta.updated} />
@@ -74,9 +84,13 @@
 		read={data.meta.readTime ?? ''}
 		tags={data.meta.tags ?? []}
 	/>
+	{#if data.meta.tldr}
+		<Tldr>{data.meta.tldr}</Tldr>
+	{/if}
 	<BlogBody>
 		{@html data.html}
 	</BlogBody>
+	<AuthorBio name={author.name} avatar={author.avatar} bio={author.bio} links={author.links} />
 	{#if data.related.length}
 		<section class="related" aria-label="Related posts">
 			<h2 class="related-label">More writing</h2>
@@ -187,13 +201,21 @@
 	:global(.xcard-text) { font-size: 14px; line-height: 1.5; color: var(--fg); margin: 0; word-break: break-word; }
 	:global(.xcard-date) { font-size: 11px; color: var(--fg-muted); margin-top: auto; }
 
-	/* ── Product highlights ── */
+	/* ── Product highlights ──
+	   Third-party brand hues with no site token; dark theme gets lighter
+	   shades of the same hues so they stay readable on --onyx. */
 	:global(.hl-claude)   { color: #d97706; font-weight: 500; }
 	:global(.hl-cursor)   { color: #2563eb; font-weight: 500; }
 	:global(.hl-codex)    { color: #059669; font-weight: 500; }
 	:global(.hl-gemini)   { color: #7c3aed; font-weight: 500; }
 	:global(.hl-windsurf) { color: #0891b2; font-weight: 500; }
 	:global(.hl-aider)    { color: #dc2626; font-weight: 500; }
+	:global(:root[data-theme='dark'] .hl-claude)   { color: #fbbf24; }
+	:global(:root[data-theme='dark'] .hl-cursor)   { color: #60a5fa; }
+	:global(:root[data-theme='dark'] .hl-codex)    { color: #34d399; }
+	:global(:root[data-theme='dark'] .hl-gemini)   { color: #a78bfa; }
+	:global(:root[data-theme='dark'] .hl-windsurf) { color: #22d3ee; }
+	:global(:root[data-theme='dark'] .hl-aider)    { color: #f87171; }
 
 	@media (max-width: 639px) {
 		:global(.gh-grid), :global(.xcard-grid) { grid-template-columns: 1fr; }

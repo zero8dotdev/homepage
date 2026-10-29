@@ -22,3 +22,8 @@ export { default as Card }            from './Card.svelte';
 export { default as Kicker }          from './Kicker.svelte';
 export { default as Tag }             from './Tag.svelte';
 export { default as SocialCard }      from './SocialCard.svelte';
+export { default as Tldr }            from './Tldr.svelte';
+export { default as Callout }         from './Callout.svelte';
+export { default as PullQuote }       from './PullQuote.svelte';
+export { default as Figure }          from './Figure.svelte';
+export { default as AuthorBio }       from './AuthorBio.svelte';
