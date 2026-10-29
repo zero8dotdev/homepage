@@ -15,7 +15,7 @@ const PAGE = (email: string) => `<!doctype html>
 </head>
 <body>
   <h1>You're unsubscribed.</h1>
-  <p>${email ? `<b>${email}</b> has been` : 'You have been'} removed from future Avkash emails.</p>
+  <p>${email ? `<b>${email}</b> has been` : 'You have been'} removed from future zero8.dev emails.</p>
   <p>If this was a mistake, reply to the original email and I'll add you back.</p>
 </body>
 </html>`;

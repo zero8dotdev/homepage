@@ -10,6 +10,7 @@
     { href: '/openapi.json', label: 'openapi' },
     { href: '/llms.txt', label: 'llms.txt' },
     { href: '/feed.xml', label: 'rss' },
+    { href: 'mailto:hello@zero8.dev?subject=subscribe&body=Add%20me%20to%20the%20list.', label: 'posts by email' },
     { href: '/privacy', label: 'privacy' },
     { href: 'mailto:hello@zero8.dev', label: 'email' },
   ];
