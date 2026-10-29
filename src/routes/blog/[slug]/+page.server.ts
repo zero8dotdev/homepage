@@ -1,3 +1,4 @@
+import { dev } from '$app/environment';
 import { error } from '@sveltejs/kit';
 import { render } from 'svelte/server';
 import { getAllPosts, postSchema } from '$lib/data/posts';
@@ -13,7 +14,9 @@ export const load: PageServerLoad = async ({ params }) => {
 			error(500, `Invalid frontmatter in ${params.slug}.svx: ${errors}`);
 		}
 
-		if (result.data.draft) {
+		// Drafts render on the dev server (pnpm dev) for review by direct URL;
+		// production and preview builds keep 404ing them.
+		if (result.data.draft && !dev) {
 			error(404, `Post "${params.slug}" not found`);
 		}
 
