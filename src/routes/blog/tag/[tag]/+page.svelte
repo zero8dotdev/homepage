@@ -17,6 +17,8 @@
 		])
 	);
 
+	const tagImage = $derived(`${siteConfig.url}/og/blog/tag/${data.tag}.png`);
+
 	const postItems = $derived(
 		data.posts.map((p) => ({
 			date: p.date,
@@ -37,11 +39,11 @@
 	<meta property="og:description" content="Articles on {data.tag} — deep dives on developer tools, AI systems, and software engineering from Ashutosh Tripathi." />
 	<meta property="og:url" content="{siteConfig.url}/blog/tag/{data.tag}" />
 	<meta property="og:type" content="website" />
-	<meta property="og:image" content={siteConfig.ogImage.url} />
+	<meta property="og:image" content={tagImage} />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="{data.tag} · Writing · zero8.dev" />
 	<meta name="twitter:description" content="Articles on {data.tag} — deep dives on developer tools, AI systems, and software engineering from Ashutosh Tripathi." />
-	<meta name="twitter:image" content={siteConfig.ogImage.url} />
+	<meta name="twitter:image" content={tagImage} />
 </svelte:head>
 
 <JsonLd data={breadcrumbs} />

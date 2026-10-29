@@ -27,11 +27,11 @@
 	<meta property="og:description" content="Essays on developer tools, AI memory, agent systems, email deliverability, and the craft of software engineering — written by Ashutosh Tripathi." />
 	<meta property="og:url" content="{siteConfig.url}/blog" />
 	<meta property="og:type" content="website" />
-	<meta property="og:image" content={siteConfig.ogImage.url} />
+	<meta property="og:image" content="{siteConfig.url}/og/writing.png" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="Writing · zero8.dev" />
 	<meta name="twitter:description" content="Essays on developer tools, AI memory, agent systems, email deliverability, and the craft of software engineering — written by Ashutosh Tripathi." />
-	<meta name="twitter:image" content={siteConfig.ogImage.url} />
+	<meta name="twitter:image" content="{siteConfig.url}/og/writing.png" />
 </svelte:head>
 
 <JsonLd data={blogGraph} />

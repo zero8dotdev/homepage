@@ -21,13 +21,13 @@
 	<meta property="og:description" content="Selected projects by Ashutosh Tripathi — active work and past projects in developer tools, AI infrastructure, and product engineering." />
 	<meta property="og:url" content="{siteConfig.url}/work" />
 	<meta property="og:type" content="website" />
-	<meta property="og:image" content={siteConfig.ogImage.url} />
+	<meta property="og:image" content="{siteConfig.url}/og/work.png" />
 	<meta property="og:image:width" content={String(siteConfig.ogImage.width)} />
 	<meta property="og:image:height" content={String(siteConfig.ogImage.height)} />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="work · zero8.dev" />
 	<meta name="twitter:description" content="Selected projects by Ashutosh Tripathi — active work and past projects in developer tools, AI infrastructure, and product engineering." />
-	<meta name="twitter:image" content={siteConfig.ogImage.url} />
+	<meta name="twitter:image" content="{siteConfig.url}/og/work.png" />
 </svelte:head>
 
 <JsonLd data={workGraph} />

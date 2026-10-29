@@ -9,9 +9,9 @@ export const siteConfig = {
 	email: 'hello@zero8.dev',
 	twitter: '@zero8dotdev',
 	ogImage: {
-		dark: `${SITE_URL}/og-dark.svg`,
-		light: `${SITE_URL}/og-light.svg`,
-		url: `${SITE_URL}/og-dark.svg`,
+		// Build-time PNG from scripts/generate-og.mjs — social crawlers
+		// (X, Facebook, LinkedIn) refuse SVG for link-preview cards.
+		url: `${SITE_URL}/og/home.png`,
 		width: 1200,
 		height: 630
 	}

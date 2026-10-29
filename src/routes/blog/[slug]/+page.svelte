@@ -24,7 +24,7 @@
 	const postImage = $derived(
 		data.meta.image
 			? `${siteConfig.url}${data.meta.image}`
-			: `${siteConfig.url}/og/blog/${data.meta.slug}`
+			: `${siteConfig.url}/og/blog/${data.meta.slug}.png`
 	);
 
 	const articleSchema = $derived(
