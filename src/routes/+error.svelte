@@ -7,7 +7,7 @@
 </script>
 
 <svelte:head>
-	<title>{status} — zero8.dev</title>
+	<title>{status} · {isNotFound ? 'Page not found' : 'Something went wrong'} — zero8.dev</title>
 	<meta name="robots" content="noindex, follow" />
 	<meta
 		name="description"
@@ -80,7 +80,7 @@
 	li { font-size: 16px; color: var(--fg-muted); line-height: 1.8; }
 	a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 3px; }
 	a:hover { color: var(--peach-500); text-decoration-color: var(--peach-500); }
-	code { font-family: var(--font-mono); font-size: 13px; }
+	code { font-family: var(--font-mono); font-size: 13px; overflow-wrap: anywhere; }
 	.agent-note {
 		margin: var(--s-9) 0 0;
 		padding-top: var(--s-5);
@@ -90,8 +90,8 @@
 		line-height: 1.8;
 		color: var(--fg-faint);
 	}
-	@media (max-width: 560px) {
-		.column { padding: var(--s-7) var(--s-5) var(--s-8); }
+	@media (max-width: 640px) {
+		.column { padding: var(--s-7) 20px var(--s-8); }
 		h1 { font-size: 30px; }
 	}
 </style>

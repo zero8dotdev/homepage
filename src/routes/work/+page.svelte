@@ -22,10 +22,11 @@
 	<meta property="og:url" content="{siteConfig.url}/work" />
 	<meta property="og:type" content="website" />
 	<meta property="og:image" content={siteConfig.ogImage.url} />
-	<meta property="og:image:width" content="{siteConfig.ogImage.width}" />
-	<meta property="og:image:height" content="{siteConfig.ogImage.height}" />
+	<meta property="og:image:width" content={String(siteConfig.ogImage.width)} />
+	<meta property="og:image:height" content={String(siteConfig.ogImage.height)} />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="work · zero8.dev" />
+	<meta name="twitter:description" content="Selected projects by Ashutosh Tripathi — active work and past projects in developer tools, AI infrastructure, and product engineering." />
 	<meta name="twitter:image" content={siteConfig.ogImage.url} />
 </svelte:head>
 
@@ -115,11 +116,13 @@
 
 	.section-label {
 		font-family: var(--font-sans);
-		font-size: 22px;
-		font-weight: 600;
-		letter-spacing: -0.02em;
+		font-size: clamp(26px, 3.2vw, 36px);
+		font-weight: 700;
+		letter-spacing: -0.03em;
 		color: var(--fg);
-		margin: var(--s-9) 0 var(--s-5);
+		margin: 72px 0 var(--s-5);
+		padding-top: 56px;
+		border-top: 1px solid var(--hairline);
 	}
 
 	.projects {

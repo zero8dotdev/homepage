@@ -7,14 +7,16 @@
 
 	let { data }: { data: PageData } = $props();
 
-	const postItems = data.posts.map((p) => ({
-		date: p.date,
-		title: p.title,
-		read: p.readTime,
-		href: `/blog/${p.slug}`
-	}));
+	const postItems = $derived(
+		data.posts.map((p) => ({
+			date: p.date,
+			title: p.title,
+			read: p.readTime,
+			href: `/blog/${p.slug}`
+		}))
+	);
 
-	const tags = data.tags;
+	const tags = $derived(data.tags);
 </script>
 
 <svelte:head>
@@ -26,6 +28,7 @@
 	<meta property="og:url" content="{siteConfig.url}/blog" />
 	<meta property="og:type" content="website" />
 	<meta property="og:image" content={siteConfig.ogImage.url} />
+	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="Writing · zero8.dev" />
 	<meta name="twitter:description" content="Essays on developer tools, AI memory, agent systems, email deliverability, and the craft of software engineering — written by Ashutosh Tripathi." />
 	<meta name="twitter:image" content={siteConfig.ogImage.url} />

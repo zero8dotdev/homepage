@@ -35,8 +35,9 @@
 	<meta property="og:url" content={siteConfig.url} />
 	<meta property="og:type" content="website" />
 	<meta property="og:image" content={siteConfig.ogImage.url} />
-	<meta property="og:image:width" content="{siteConfig.ogImage.width}" />
-	<meta property="og:image:height" content="{siteConfig.ogImage.height}" />
+	<meta property="og:image:width" content={String(siteConfig.ogImage.width)} />
+	<meta property="og:image:height" content={String(siteConfig.ogImage.height)} />
+	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="zero8.dev · I build software people can reason about." />
 	<meta name="twitter:description" content="Software engineer building developer tools and AI-native systems. A decade of product engineering." />
 	<meta name="twitter:image" content={siteConfig.ogImage.url} />

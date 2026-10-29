@@ -4,7 +4,7 @@
 	import { siteConfig, agentGuidance } from '$lib/data/site';
 	import { developersPageGraph } from '$lib/data/schema';
 
-	const title = 'zero8.dev developer portal — public API, OpenAPI, and agent access';
+	const title = 'zero8.dev developer portal — public API & agent access';
 	const description =
 		'The zero8.dev public API: read-only JSON endpoints for posts, projects, services, and profile. No key, no signup. OpenAPI 3.1 spec, Markdown content negotiation, and agent instructions.';
 
@@ -31,6 +31,8 @@
 	<meta property="og:url" content="{siteConfig.url}/developers" />
 	<meta property="og:type" content="website" />
 	<meta property="og:image" content={siteConfig.ogImage.url} />
+	<meta property="og:image:width" content={String(siteConfig.ogImage.width)} />
+	<meta property="og:image:height" content={String(siteConfig.ogImage.height)} />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={title} />
 	<meta name="twitter:description" content={description} />
@@ -126,8 +128,8 @@ curl -s {siteConfig.url}/blog.md</code></pre>
 		<code>{siteConfig.url}/mcp</code> (Streamable HTTP). It is stateless, read-only, and needs no
 		authentication — POST JSON-RPC 2.0 and read the reply; no session is issued.
 	</p>
-	<pre><code>{`curl -s -X POST ${siteConfig.url}/mcp \
-  -H "Content-Type: application/json" \
+	<pre><code>{`curl -s -X POST ${siteConfig.url}/mcp \\
+  -H "Content-Type: application/json" \\
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | jq '.result.tools[].name'`}</code></pre>
 	<table>
 		<thead><tr><th>Tool</th><th>Returns</th></tr></thead>

@@ -19,6 +19,8 @@
 	<meta property="og:url" content="{siteConfig.url}/about" />
 	<meta property="og:type" content="profile" />
 	<meta property="og:image" content={siteConfig.ogImage.url} />
+	<meta property="og:image:width" content={String(siteConfig.ogImage.width)} />
+	<meta property="og:image:height" content={String(siteConfig.ogImage.height)} />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={title} />
 	<meta name="twitter:description" content={description} />

@@ -2,7 +2,7 @@
 	import { TopNav, Footer, Kicker } from '$lib/design/lib';
 	import { siteConfig, company } from '$lib/data/site';
 
-	const title = 'legal · zero8.dev';
+	const title = 'Legal — zero8.dev';
 	const description =
 		'zero8.dev is the personal portfolio of Ashutosh Tripathi. All contracts, invoicing, and payments are executed through Zero8 Dot Dev Pvt. Ltd.';
 </script>
@@ -11,15 +11,17 @@
 	<title>{title}</title>
 	<meta name="description" content={description} />
 	<link rel="canonical" href="{siteConfig.url}/legal" />
+	<link rel="alternate" type="text/markdown" href="{siteConfig.url}/legal.md" />
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
 	<meta property="og:url" content="{siteConfig.url}/legal" />
 	<meta property="og:type" content="website" />
 	<meta property="og:image" content={siteConfig.ogImage.url} />
-	<meta property="og:image:width" content="{siteConfig.ogImage.width}" />
-	<meta property="og:image:height" content="{siteConfig.ogImage.height}" />
+	<meta property="og:image:width" content={String(siteConfig.ogImage.width)} />
+	<meta property="og:image:height" content={String(siteConfig.ogImage.height)} />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={title} />
+	<meta name="twitter:description" content={description} />
 	<meta name="twitter:image" content={siteConfig.ogImage.url} />
 </svelte:head>
 
@@ -127,6 +129,7 @@
 		font-size: 15px;
 		color: var(--fg);
 		line-height: 1.6;
+		overflow-wrap: anywhere;
 	}
 
 	.fact dd a {

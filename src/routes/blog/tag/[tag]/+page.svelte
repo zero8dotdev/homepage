@@ -7,18 +7,24 @@
 
 	let { data }: { data: PageData } = $props();
 
-	const breadcrumbs = breadcrumbSchema([
-		{ name: 'Home', url: siteConfig.url },
-		{ name: 'Writing', url: `${siteConfig.url}/blog` },
-		{ name: data.tag }
-	]);
+	// $derived so both track `data` on client-side navigation between tags;
+	// plain consts would capture only the first tag's values.
+	const breadcrumbs = $derived(
+		breadcrumbSchema([
+			{ name: 'Home', url: siteConfig.url },
+			{ name: 'Writing', url: `${siteConfig.url}/blog` },
+			{ name: data.tag }
+		])
+	);
 
-	const postItems = data.posts.map((p) => ({
-		date: p.date,
-		title: p.title,
-		read: p.readTime,
-		href: `/blog/${p.slug}`
-	}));
+	const postItems = $derived(
+		data.posts.map((p) => ({
+			date: p.date,
+			title: p.title,
+			read: p.readTime,
+			href: `/blog/${p.slug}`
+		}))
+	);
 </script>
 
 <svelte:head>
@@ -32,6 +38,7 @@
 	<meta property="og:url" content="{siteConfig.url}/blog/tag/{data.tag}" />
 	<meta property="og:type" content="website" />
 	<meta property="og:image" content={siteConfig.ogImage.url} />
+	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="{data.tag} · Writing · zero8.dev" />
 	<meta name="twitter:description" content="Articles on {data.tag} — deep dives on developer tools, AI systems, and software engineering from Ashutosh Tripathi." />
 	<meta name="twitter:image" content={siteConfig.ogImage.url} />
