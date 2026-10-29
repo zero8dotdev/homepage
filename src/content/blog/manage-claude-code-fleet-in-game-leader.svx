@@ -3,7 +3,7 @@ title: "I gave my laptop a demotion. It's the in-game leader now."
 description: "How I manage multiple Claude Code sessions across a fleet of Macs with one-word commands, an agent inbox, and one email a day instead of watching."
 tldr: "My laptop stopped doing the work. It calls the plays — igl, a CLI named after Counter-Strike's in-game leader, runs Claude Code sessions across my machines with one-word commands, a feedback inbox agents read between turns, and a plan for one daily digest instead of interruptions."
 date: "2026-10-29"
-draft: true
+draft: false
 featured: false
 tags: ["igl", "claude-code", "agentic-ai", "developer-tools", "fleet", "tmux"]
 ---
