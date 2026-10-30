@@ -1,0 +1,37 @@
+ZERO8.DEV · WRITING — issue #1
+
+I gave my laptop a demotion. It's the in-game leader now.
+
+Hi — I'm starting to send my posts by email, about one a month, only
+when something ships. This is the very first issue and I'm sending it
+to a handful of friends in tech whose taste I trust. You're not on a
+list — this one came to you by hand.
+
+TL;DR — My laptop stopped doing the work. It calls the plays: igl, a
+CLI named after Counter-Strike's in-game leader, runs Claude Code
+sessions across my machines with one-word commands, a feedback inbox
+agents read between turns, and a plan for one daily digest instead of
+interruptions.
+
+Three things in it I think you'll like:
+
+* The radar: one screen, 403 ms, showing which agents are mid-round
+  and what the idle one's last words were.
+* Why agents need an inbox, not a chat — feedback delivered at turn
+  boundaries, never as an interruption. First live round-trip: 6.4 s.
+* The feedback loop that ate the tool: 31 issues filed against igl's
+  own design doc — some by the agents it manages.
+
+Read the post (8 min): {{trackedUrl}}
+
+If you're building your own seat for a fleet of agents, the four
+patterns worth stealing are in the second half. And if something's
+broken in your setup — reply.
+
+— Ashutosh
+
+--
+You got this one email because I know you and thought it would land.
+There's no list you're on: if you want future issues, reply
+"subscribe" — that's the whole signup. If not, do nothing; I won't
+send another. Zero8 Dot Dev Pvt. Ltd. · Dehradun, Uttarakhand, India

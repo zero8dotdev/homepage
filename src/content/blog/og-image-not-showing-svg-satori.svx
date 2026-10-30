@@ -1,0 +1,110 @@
+---
+title: "I thought my og:images worked. Social crawlers can't see SVG."
+description: "Facebook, X, LinkedIn and WhatsApp silently refuse SVG og:images. Why your links show no preview card, and the build-time satori + resvg fix."
+tldr: "Every link to my site unfurled with no image for months, because every og:image was an SVG — and social crawlers silently refuse SVG. The fix renders PNG cards at build time with satori + resvg: 61 cards in 9 seconds. Three bugs on the way: a satori version that pushes layouts off-canvas, fonts with no arrow glyph, and a collapsed space between spans."
+date: "2026-10-30"
+draft: true
+featured: false
+tags: ["open-graph", "satori", "sveltekit", "seo", "og-image", "cloudflare"]
+---
+
+<script>
+	import Callout from '$lib/design/lib/Callout.svelte';
+</script>
+
+Yesterday I asked a simple question about my own site: are the social preview images actually generating? They were. Beautifully. A hand-built SVG card for every post, rendered at request time by a tidy little endpoint, served with a correct `image/svg+xml` header and a cache policy I was proud of.
+
+And every single link to my site, shared anywhere, for months — showed no image at all.
+
+Facebook, X, LinkedIn, WhatsApp, Slack: none of them render SVG for link previews. They fetch your `og:image`, see the content type, and silently drop it. No error, no warning in any validator's red text, just a bare grey card where your design should be. If your `og:image` ends in `.svg`, you don't have social previews. You have a well-cached decoration for an audience of zero.
+
+## Why your og:image doesn't show up
+
+The Open Graph protocol doesn't forbid SVG — the crawlers do. Rasterizing attacker-controlled SVG (scripts, external references, billion-laughs payloads) is a security decision every major platform made the same way: don't. They accept PNG, JPEG, WebP, GIF. That's the whole list that matters.
+
+It's an easy trap to fall into precisely because SVG is the *better* format everywhere else — crisp at any size, tiny, themeable. My site served SVG cards two ways: static files for the site-wide pages, and a dynamic route (`/og/blog/[slug]`) that composed per-post SVG on the fly. Both worked flawlessly in the browser, which is exactly why I never noticed. The browser was the only client that ever rendered them.
+
+The check takes ten seconds and I'd skipped it for months:
+
+```
+curl -sI https://yoursite.dev/your-og-image | grep content-type
+```
+
+If that doesn't say `image/png`, `image/jpeg` or `image/webp`, stop reading and go fix it. The rest of this post is how I fixed mine.
+
+## Generate the PNGs at build time, not request time
+
+Most satori tutorials show runtime generation — an edge function that renders the card per request. That's the right shape on Vercel, where `@vercel/og` packages it for you. On Cloudflare Workers it's a worse deal: you're bundling WASM and font bytes into a worker to regenerate, on demand, an image that only changes when the post does.
+
+Posts change at deploy time. So the cards should too:
+
+```
+pnpm build
+  → node scripts/generate-og.mjs   # all the cards, every build
+  → vite build
+```
+
+The generator reads frontmatter from every post, renders one card per post, per tag, and per site surface, and writes plain PNGs into `static/`. Measured on this site: **61 cards in 9.2 seconds**, roughly 50 KB each, 2.1 MB total. They deploy as static assets, cache like static assets, and cost nothing at request time. The dynamic SVG route still exists — browsers are welcome to it — but every `og:image` meta now points at a `.png`.
+
+The rendering pair is [satori](https://github.com/vercel/satori) (JSX-ish layout → SVG) and [@resvg/resvg-js](https://github.com/yisibl/resvg-js) (SVG → PNG). Satori doesn't actually need React — it accepts the plain object shape React would produce, so the whole "framework" is six lines:
+
+```js
+function h(type, props = {}, ...children) {
+	return { type, props: { ...(props ?? {}), children: children.flat() } };
+}
+
+const svg = await satori(h('div', { style: { display: 'flex' } }, …), {
+	width: 1200, height: 630, fonts
+});
+const png = new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng();
+```
+
+Fonts are the only setup with teeth: satori embeds real font data, no system fallbacks. The `@fontsource` packages you probably already use for the site carry the `.woff` files you need — read them off disk, pass them in, done. One template function takes `kicker / title / accentTail / footer` props; per-page-type variants are tiny functions that fill those props. Adding a card type is adding one function.
+
+## The satori version that silently breaks your layout
+
+Here's the bug that almost shipped. The pipeline was originally written against satori 0.26. A fresh `pnpm add satori` installed 0.63, everything built green, and the cards *looked* fine at a glance — until I noticed the footer row (tags, watermark) was missing from every card.
+
+Not broken. Not erroring. **Rendered 60 pixels below the bottom edge of the canvas.** The newer layout engine computes this template's flexbox differently, and satori doesn't clip or warn — glyphs land at y=690 on a 630-pixel canvas and simply aren't in the picture.
+
+The diagnosis trick, since you can't exactly set a breakpoint in a PNG: satori's output is SVG text, so you can assert on geometry before rasterizing.
+
+```js
+const ys = [...svg.matchAll(/M[\d.]+[ ,]([\d.]+)/g)].map((m) => +m[1]);
+console.log('max glyph y:', Math.max(...ys)); // 690.3 on satori 0.63, 562.3 on 0.26
+```
+
+<Callout kind="note" label="The lesson">Pin satori to an exact version, and keep a geometry assertion like this in the pipeline. A layout engine upgrade that moves content off-canvas fails no build, throws no error, and looks fine in a thumbnail. The only thing that catches it is a number.</Callout>
+
+## Two glyph bugs you'll hit
+
+**The tofu arrow.** One post title contained "→". The latin subsets of my fonts carry no arrow glyphs, so the card rendered a missing-glyph box in 80px bold — very visible, once you look at the actual card instead of trusting the green build. Fix: sanitize the few characters your frontmatter actually uses into characters your subsets have:
+
+```js
+const sanitize = (s) => (typeof s === 'string' ? s.replace(/\s*→\s*/g, ' – ') : s);
+```
+
+**The collapsed space.** Cards with an accent-colored tail ("Writing on *claude-code*") are two `<span>`s in a flex row, and satori collapses the trailing space inside the first span — so the words fused together. The obvious fix, `marginLeft` on the accent span, has its own bug: when the accent wraps to a new line, the margin indents it off the left edge. The fix that works in both cases is `marginRight` on the *leading* span — visible mid-line, invisible at a line break:
+
+```js
+h('span', { style: { marginRight: '0.24em' } }, title),
+h('span', { style: { color: palette.accent } }, accentTail)
+```
+
+Neither of these appears in any satori tutorial I've read, and both will hit anyone rendering real, human-written titles instead of demo strings.
+
+## Look at every card, not the green build
+
+All three bugs share one property: the build passed. The only way to catch what-the-card-actually-looks-like problems is to look at the cards, so the pipeline comes with a QA page that renders all 61 in a grid — site surfaces, every post, every tag, plus the runtime SVGs with a theme toggle. It's served by the dev server only and 404s in production; a card gallery is a workshop tool, not a destination.
+
+That page is how the tofu box and the fused words got caught, two bugs that a green build and a passing type-check were entirely happy to ship.
+
+## What to take from this
+
+- If any `og:image` on your site is SVG, no social crawler is rendering it. Check the content type today.
+- Generate cards at build time if your content changes at deploy time. Request-time rendering is infrastructure for a problem static files already solve.
+- Pin satori exactly, and assert on output geometry — layout regressions there are silent by design.
+- Sanitize real-world title characters against your font subsets, and test the accent-span wrap in both the one-line and wrapped cases.
+- Build the gallery page. Every one of my bugs was invisible until a human looked at a grid of cards.
+
+The card this post unfurls with — on X, LinkedIn, WhatsApp, wherever you found it — was generated by the pipeline it describes, at build time, in the same nine seconds as its sixty siblings. That's the whole pitch, really: the preview is finally telling the truth.

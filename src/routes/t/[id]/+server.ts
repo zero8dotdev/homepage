@@ -12,10 +12,13 @@ export const GET: RequestHandler = async ({ params, platform, request }) => {
 	const kv = platform?.env?.CLICKS;
 	const isGh = id.endsWith('-gh');
 	const baseId = isGh ? id.slice(0, -3) : id;
-	const dest = isGh ? GITHUB : HOME;
+	let dest = isGh ? GITHUB : HOME;
 
 	if (kv) {
 		const record: ContactRecord = (await kv.get(baseId, 'json')) ?? { id: baseId };
+		// Newsletter sends store the destination on the record itself, so one
+		// route serves any campaign. KV-sourced only — never from the request.
+		if (!isGh && record.url) dest = record.url;
 		const ip = request.headers.get('CF-Connecting-IP');
 		const entry: TrackEvent = {
 			ts: new Date().toISOString(),
@@ -50,6 +53,8 @@ interface ContactRecord {
 	name?: string;
 	email?: string;
 	sentAt?: string;
+	url?: string;
+	campaign?: string;
 	opens?: TrackEvent[];
 	clicks?: TrackEvent[];
 	ghClicks?: TrackEvent[];
