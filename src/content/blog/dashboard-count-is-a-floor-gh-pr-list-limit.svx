@@ -1,0 +1,122 @@
+---
+title: "My dashboard said 1 thing needed me. The real number was 45."
+description: "gh pr list stops at 30 pull requests without a word. How a status page showed three different counts, and the one-list fix and guard that stopped it."
+tldr: "My fleet status page showed '1 needs you' above a line that said 35 pull requests were waiting, on a tab that said 36. Every view ran its own query. Fixing that exposed the quieter bug: gh pr list returns 30 items by default and doesn't say it stopped. On a public repo I measured 30 versus 75. The fix is one list behind every number, and a guard that treats a count equal to its limit as a floor."
+date: "2026-12-19"
+draft: true
+featured: false
+tags: ["github-cli", "gh", "dashboards", "claude-code", "debugging", "developer-tools"]
+---
+
+<script>
+	import Callout from '$lib/design/lib/Callout.svelte';
+</script>
+
+I opened the status page for my agent fleet on my phone. The header said **1 needs you**. The line right under it said **35 pull requests ready for review**. The Review tab, one tap away, said **36**.
+
+Three numbers on one screen, all supposed to answer the same question: what is waiting for me?
+
+That page exists so I can stop watching the sessions. If I can't trust the number at the top, I'm back to watching. I [built the fleet around not watching](/blog/manage-claude-code-fleet-in-game-leader), so a wrong count here is more than cosmetic.
+
+## Why three numbers
+
+The cause was boring. As far as I can reconstruct it, each view built its own count. The header seemed to count decisions waiting on me. The line and the Review tab counted pull requests, with slightly different rules, which is how you get 35 and 36.
+
+Each number answered the question its own code asked. The page asked three questions and printed the answers as if they were one.
+
+The fix: I wrote down what "needs you" means, built it as one list, and made every number on the page a view of that list:
+
+- unanswered decisions
+- sessions waiting on me
+- pull requests to review
+- sign-ins about to expire
+- usage reserve warnings and server warnings
+
+The header is `list.length`. The strip on the other tabs is `list.length`. The Review tab is the pull-request slice of the same list, grouped by project. If the three numbers ever disagree again, that's a bug in a filter, not a second opinion.
+
+That fix is the one I'd have written a post about. Then I looked at what was going into the list.
+
+## The 30 you never see
+
+The pull-request source was a `gh pr list` call per repository. `gh pr list` has a `--limit` flag, and the default is 30:
+
+```
+-L, --limit int   Maximum number of items to fetch (default 30)
+```
+
+That's in the [manual](https://cli.github.com/manual/gh_pr_list) and in [the source](https://github.com/cli/cli/blob/trunk/pkg/cmd/pr/list/list.go). What the manual doesn't tell you is that hitting it is silent. You don't get a warning or a "showing 30 of 75" line. You get 30 rows, and your script has no way to know there were more.
+
+Here it is on a public repo, so you can repeat it. This is [cli/cli](https://github.com/cli/cli) on 19 December 2026, with `gh` 2.106.0:
+
+```bash
+gh pr list -R cli/cli --state open --json number -q length
+# 30
+
+gh pr list -R cli/cli --state open --limit 1000 --json number -q length
+# 75
+```
+
+Thirty versus seventy-five. The first command isn't wrong. It does what its flag says. It's wrong as the source of a number you're going to show somebody.
+
+It gets worse once you filter. My list leaves out drafts, because a draft isn't waiting for me. Filter after the cap and you filter the wrong population:
+
+```bash
+# non-draft PRs among the first 30
+gh pr list -R cli/cli --json number,isDraft -q '[.[] | select(.isDraft | not)] | length'
+# 22
+
+# non-draft PRs among all of them
+gh pr list -R cli/cli --limit 1000 --json number,isDraft -q '[.[] | select(.isDraft | not)] | length'
+# 42
+```
+
+22 versus 42. The first number is a count of whichever 30 pull requests GitHub happened to return, minus the drafts among them. It looks like a real count. It has nothing to do with how many pull requests are waiting.
+
+<Callout kind="note" label="The lesson">A count taken from a limited list is not a count. It's a floor. If the number you got equals the limit you asked for, you don't know the answer.</Callout>
+
+One of my own repositories was sitting right at that edge, and the page had been stuck at or below the real figure. I won't give its exact count: my notes say 30 in one place and 35 in another, which is the same lesson at a smaller scale.
+
+## The other two undercounts
+
+Raising the limit wasn't the only thing wrong with the list.
+
+**A repo I never read.** Some of my work lives in a project folder that contains its own repository. The page walked the folders it knew about and never looked inside that one. Its pull requests didn't appear in any count, at 30 or at any limit.
+
+**A definition I'd never written down.** "Ready for review" turned out to be several rules I'd been carrying in my head: not a draft, and not one where I'd already requested changes. For my own organisation's repos it means all of them. For repos elsewhere, only the ones that ask for my review. Once the rules were code, I could read them, argue with them, and test them.
+
+After the fix the page showed **45**, and they were all pull requests to review. The header had said 1.
+
+## The guard I'd want in every script
+
+Raising the limit only moves the edge. Set `--limit 1000` and you'll run into 1,000 eventually, or someone will set 100 "for speed" a year from now. So I want the script to notice when it's at the edge instead of counting on myself to remember:
+
+```bash
+#!/bin/sh
+# count open PRs and refuse to answer if the list may be truncated
+repo=$1; limit=1000
+n=$(gh pr list -R "$repo" --state open --limit $limit --json number -q length)
+if [ "$n" -ge "$limit" ]; then
+  echo "$repo: $n+ (hit --limit, count is a floor)" >&2
+  exit 1
+fi
+echo "$repo: $n"
+```
+
+I ran it against cli/cli and it printed `cli/cli: 75`. To see the guard fire, set `limit=30` and it exits with the floor message instead of a number. A wrong number that looks right is worse than a loud failure, so the script fails.
+
+The same rule applies to anything that wraps a list API. Count against the limit, and make hitting it an error or at least a visible "30+".
+
+## I grepped my other scripts
+
+Once I'd found one `--limit` hiding in a count, the obvious next move was to search for the rest. A script of mine that gathers the last day's pull requests across all my repositories caps each repository at `--limit 20`. A day can plausibly fit under 20 per repo, but the script has no check, so on a busy day it would be wrong without telling me. I haven't changed it yet. The cap is a decision, and it should at least be written next to the code.
+
+## What to take from this
+
+- If a number on screen comes from more than one query, you'll eventually get two numbers. Define the list once and derive every count from it.
+- `gh pr list` returns 30 items by default and says nothing when it stops. Check `--limit` anywhere you count.
+- Filter after you've fetched everything, not before. Filtering a truncated list gives you a plausible, wrong number (22 versus 42 above).
+- Treat a count equal to its limit as a floor, and make the script fail or print `30+`.
+- Write down what "needs me" means. Drafts, requested changes and repos you only watch are rules, and rules belong in code.
+- Search your own scripts for the flag. I found a second one in about a minute.
+
+The header on my status page now says 45, and the three numbers agree because there's only one. I don't love 45. It's the real one, though, and 45 is a list I now have to go and clear.
